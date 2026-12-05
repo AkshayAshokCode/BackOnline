@@ -18,6 +18,7 @@ import androidx.compose.ui.platform.LocalContext
 fun statusColor(state: ConnectionState): Color = when {
     state.blocker != null -> BrandColors.Red
     state.status == InternetStatus.ONLINE -> BrandColors.Green
+    state.status == InternetStatus.CHECKING -> BrandColors.Checking
     state.status == InternetStatus.NO_INTERNET || state.status == InternetStatus.SIGN_IN_NEEDED -> BrandColors.Amber
     else -> BrandColors.Red
 }
@@ -31,6 +32,7 @@ fun statusTitle(state: ConnectionState, recentlyBack: Boolean): String {
             state.blocker == Blocker.AIRPLANE_MODE -> R.string.status_airplane
             state.status == InternetStatus.ONLINE ->
                 if (recentlyBack) R.string.status_back_online else R.string.status_online
+            state.status == InternetStatus.CHECKING -> R.string.status_checking
             state.status == InternetStatus.SIGN_IN_NEEDED -> R.string.status_sign_in
             state.status == InternetStatus.NO_INTERNET -> R.string.status_no_internet
             state.watched == Watched.MOBILE -> R.string.status_disconnected_mobile

@@ -88,6 +88,7 @@ fun TvBoard(viewModel: HomeViewModel, keepScreenOn: (Boolean) -> Unit) {
 
     val isArmed = armedSince != null
     val isOnline = state.blocker == null && state.status == InternetStatus.ONLINE
+    val isChecking = state.blocker == null && state.status == InternetStatus.CHECKING
     val back = lastBack
     val recentlyBack = isOnline && back != null && System.currentTimeMillis() - back.at < RECENTLY_BACK_MS
 
@@ -156,6 +157,7 @@ fun TvBoard(viewModel: HomeViewModel, keepScreenOn: (Boolean) -> Unit) {
                     state.blocker == Blocker.WIFI_OFF -> stringResource(R.string.wifi_off_hint)
                     state.status == InternetStatus.SIGN_IN_NEEDED -> stringResource(R.string.sign_in_hint)
                     isOnline -> stringResource(if (autoWatch) R.string.auto_hint_on else R.string.auto_hint_off)
+                    isChecking -> null
                     autoWatch -> stringResource(R.string.auto_hint_on)
                     else -> stringResource(R.string.tv_hint_idle)
                 }
@@ -187,6 +189,8 @@ fun TvBoard(viewModel: HomeViewModel, keepScreenOn: (Boolean) -> Unit) {
                         state.blocker == Blocker.WIFI_OFF -> BoardButton(stringResource(R.string.button_wifi_settings), key = "wifi") {
                             SystemSettings.openWifi(context)
                         }
+                        // A few seconds at most; no button until the answer is known
+                        isChecking -> Unit
                         !isOnline -> {
                             BoardButton(stringResource(R.string.button_arm), key = "arm") {
                                 // On TV the alert always rings: notifications are barely visible there
@@ -205,7 +209,7 @@ fun TvBoard(viewModel: HomeViewModel, keepScreenOn: (Boolean) -> Unit) {
                         BoardButton(
                             text = stringResource(if (autoWatch) R.string.auto_on else R.string.auto_off),
                             key = "auto",
-                            requestFocus = isOnline && !isArmed,
+                            requestFocus = (isOnline || isChecking) && !isArmed,
                             primary = false
                         ) { viewModel.setAutoWatch(!autoWatch) }
                     }

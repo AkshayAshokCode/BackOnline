@@ -87,6 +87,8 @@ class AutoWatchService : Service() {
                 handler.removeCallbacks(armAfterDelay)
                 outageStart = 0L
             }
+            // Not known yet: change nothing
+            state.status == InternetStatus.CHECKING -> Unit
             state.status != InternetStatus.ONLINE -> if (outageStart == 0L) {
                 outageStart = now
                 handler.postDelayed(armAfterDelay, MIN_OUTAGE_MS)

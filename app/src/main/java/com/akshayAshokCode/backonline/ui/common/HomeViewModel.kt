@@ -40,12 +40,21 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
 
     private val context get() = getApplication<Application>()
 
-    /** Starts from a synchronous snapshot, so the first frame never flashes a wrong status. */
+    /**
+     * Starts from a synchronous snapshot, so the first frame never flashes a wrong status. Android's
+     * "online" may be out of date, so it shows as checking until the monitor's own check answers.
+     */
     val state: StateFlow<ConnectionState> = callbackFlow {
         val monitor = ConnectionMonitor(context) { trySend(it) }
         monitor.start()
         awaitClose { monitor.stop() }
-    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_DELAY_MS), ConnectionMonitor.snapshot(app))
+    }.stateIn(
+        viewModelScope,
+        SharingStarted.WhileSubscribed(STOP_DELAY_MS),
+        ConnectionMonitor.snapshot(app).let {
+            if (it.status == InternetStatus.ONLINE) it.copy(status = InternetStatus.CHECKING) else it
+        }
+    )
 
     /** Signal strength, polled once a second while visible and connected. */
     @OptIn(ExperimentalCoroutinesApi::class)

@@ -8,6 +8,7 @@
     <string name="status_online">You are online</string>
     <string name="status_back_online">You are back online</string>
     <string name="status_sign_in">Sign-in needed</string>
+    <string name="status_checking">Checking your connection…</string>
     <string name="status_no_internet">Connected, but no internet</string>
     <string name="status_disconnected_wifi">Wi-Fi disconnected</string>
     <string name="status_disconnected_home">Not connected</string>
@@ -112,6 +113,7 @@
     <string name="notif_status_no_internet_wifi">Wi-Fi connected · checking internet…</string>
     <string name="notif_status_no_internet_ethernet">Ethernet connected · checking internet…</string>
     <string name="notif_status_no_internet_mobile">Mobile data connected · checking internet…</string>
+    <string name="notif_status_checking">Checking your connection…</string>
     <string name="notif_status_sign_in">Sign-in needed · open Wi-Fi settings to sign in</string>
     <string name="notif_cancel">Stop waiting</string>
     <string name="notif_stop">Stop</string>

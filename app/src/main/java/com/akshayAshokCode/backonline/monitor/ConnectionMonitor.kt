@@ -15,6 +15,7 @@ import android.os.Looper
 import android.provider.Settings
 import androidx.core.content.ContextCompat
 import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.Executors
 
 /**
  * Which connection BackOnline watches — chosen automatically, never asked:
@@ -29,7 +30,8 @@ enum class Watched { HOME, MOBILE }
 enum class Medium { WIFI, ETHERNET, MOBILE }
 
 enum class InternetStatus {
-    ONLINE,          // Android confirmed the internet works (validated)
+    CHECKING,        // Android says online; BackOnline's own check has not answered yet
+    ONLINE,          // the internet works: Android validated it and BackOnline's own check got through
     SIGN_IN_NEEDED,  // hotel / café / airport Wi-Fi waiting for its sign-in page (captive portal)
     NO_INTERNET,     // connected, but the internet does not work (router up, provider down)
     DISCONNECTED     // not connected
@@ -51,6 +53,12 @@ data class ConnectionState(
 /**
  * Watches Wi-Fi, Ethernet and mobile networks and reports the state of the watched connection.
  * [onChange] is called on the main thread, and only when the state changes.
+ *
+ * Android's "validated" alone is not enough to say "online": Android checks a network when it
+ * connects, then keeps it validated until apps' traffic fails. On an idle phone whose router is up
+ * but whose provider is down, Wi-Fi can stay "validated" for a long time. So a validated network
+ * counts as online only after [InternetProbe] got through on it, and it is checked again every 30 s.
+ * When the check fails, Android is told, so it re-checks too.
  */
 class ConnectionMonitor(
     context: Context,
@@ -63,8 +71,14 @@ class ConnectionMonitor(
     // Written on the connectivity thread, read on main.
     private val networks = ConcurrentHashMap<Network, TrackedNetwork>()
 
+    /** BackOnline's own check per validated network: true works, false failed, absent not checked yet. */
+    private val probed = ConcurrentHashMap<Network, Boolean>()
+    private val probing = ConcurrentHashMap.newKeySet<Network>()
+
     private var lastState: ConnectionState? = null
     private var isRunning = false
+    /** Changes on every start, so a check that began before a stop is ignored */
+    @Volatile private var run = 0
 
     private val callback = object : ConnectivityManager.NetworkCallback() {
         override fun onAvailable(network: Network) {
@@ -78,6 +92,7 @@ class ConnectionMonitor(
 
         override fun onLost(network: Network) {
             networks.remove(network)
+            probed.remove(network)
             publish()
         }
     }
@@ -88,32 +103,68 @@ class ConnectionMonitor(
     }
 
     /**
-     * While connected without internet, Android re-checks with growing gaps (up to minutes), so
-     * the alert could be minutes late after the provider comes back. Every 30 s, ask for a re-check.
+     * Every 30 s:
+     * - validated networks: check them again ourselves, to notice the internet dropping while the
+     *   network stays connected (Android would not notice on an idle device).
+     * - connected without internet: Android re-checks with growing gaps (up to minutes), so the alert
+     *   could be minutes late after the provider comes back. Ask it for a re-check.
      */
     private val recheck = object : Runnable {
         override fun run() {
             if (!isRunning) return
             val watched = watchedOf(appContext, networks.values)
-            networks.filterValues { it.watched == watched && !it.validated && !it.captive }.keys.forEach { network ->
-                try {
+            networks.filterValues { it.watched == watched }.forEach { (network, tracked) ->
+                when {
+                    tracked.validated -> probe(network)
                     // "true" on an unvalidated network is what triggers a re-check: Android only
                     // re-evaluates when an app's report disagrees with its current result.
-                    connectivityManager.reportNetworkConnectivity(network, true)
-                } catch (_: SecurityException) {
-                    // Some OEM builds restrict this — the system's own re-checks still apply
+                    !tracked.captive -> report(network, works = true)
                 }
             }
             mainHandler.postDelayed(this, RECHECK_INTERVAL_MS)
         }
     }
 
+    /** Checks [network] in the background, then publishes. A failure is reported to Android. */
+    private fun probe(network: Network) {
+        if (!probing.add(network)) return
+        val startedRun = run
+        // Slow to fail (DNS timing out): do not show "Checking" for long. A late success still counts.
+        mainHandler.postDelayed({
+            if (isRunning && network in probing && probed[network] == null && networks[network]?.validated == true) {
+                probed[network] = false
+                publish()
+            }
+        }, PROBE_DEADLINE_MS)
+        probeExecutor.execute {
+            val works = InternetProbe.works(network)
+            probing.remove(network)
+            if (startedRun != run || !isRunning || networks[network]?.validated != true) return@execute
+            probed[network] = works
+            // "false" on a validated network makes Android re-check it, so the system agrees with us
+            if (!works) report(network, works = false)
+            publish()
+        }
+    }
+
+    private fun report(network: Network, works: Boolean) {
+        try {
+            connectivityManager.reportNetworkConnectivity(network, works)
+        } catch (_: SecurityException) {
+            // Some OEM builds restrict this — the system's own re-checks still apply
+        }
+    }
+
     fun start() {
         if (isRunning) return
         isRunning = true
+        run++
         lastState = null
         networks.clear()
+        probed.clear()
+        probing.clear()
         networks.putAll(currentNetworks(connectivityManager))
+        networks.filterValues { it.validated }.keys.forEach(::probe)
         val request = NetworkRequest.Builder()
             .addCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
             .build()
@@ -128,6 +179,7 @@ class ConnectionMonitor(
             ContextCompat.RECEIVER_NOT_EXPORTED
         )
         publish()
+        mainHandler.postDelayed(recheck, RECHECK_INTERVAL_MS)
     }
 
     fun stop() {
@@ -145,23 +197,39 @@ class ConnectionMonitor(
             // already unregistered
         }
         networks.clear()
+        probed.clear()
     }
 
     private fun track(network: Network, capabilities: NetworkCapabilities?) {
         val tracked = capabilities?.let { trackedNetworkOf(it) }
+        val wasValidated = networks[network]?.validated == true
         if (tracked == null) networks.remove(network) else networks[network] = tracked
+        if (tracked?.validated == true) {
+            // Newly validated (connected, or Android says the internet is back): check it now
+            if (!wasValidated) {
+                probed.remove(network)
+                probe(network)
+            }
+        } else {
+            probed.remove(network)
+        }
         publish()
     }
 
     private fun publish() {
-        val state = stateOf(appContext, networks.values)
+        val verified = networks.map { (network, tracked) ->
+            when {
+                !tracked.validated -> tracked
+                // Our own check failed: the internet does not work, whatever Android still says
+                probed[network] == false -> tracked.copy(validated = false)
+                probed[network] == null -> tracked.copy(checking = true)
+                else -> tracked
+            }
+        }
+        val state = stateOf(appContext, verified)
         mainHandler.post {
             if (!isRunning || state == lastState) return@post
             lastState = state
-            mainHandler.removeCallbacks(recheck)
-            if (state.status == InternetStatus.NO_INTERNET) {
-                mainHandler.postDelayed(recheck, RECHECK_INTERVAL_MS)
-            }
             onChange(state)
         }
     }
@@ -169,15 +237,25 @@ class ConnectionMonitor(
     private data class TrackedNetwork(
         val medium    : Medium,
         val validated : Boolean,
-        val captive   : Boolean
+        val captive   : Boolean,
+        /** Validated by Android, waiting for BackOnline's own check */
+        val checking  : Boolean = false
     ) {
         val watched get() = if (medium == Medium.MOBILE) Watched.MOBILE else Watched.HOME
     }
 
     companion object {
         private const val RECHECK_INTERVAL_MS = 30_000L
+        private const val PROBE_DEADLINE_MS = 8_000L
 
-        /** One-off synchronous check, for the tile, the boot receiver and the first frame. */
+        /** Checks run here: they block for up to a few seconds each. */
+        private val probeExecutor = Executors.newCachedThreadPool()
+
+        /**
+         * One-off synchronous answer from Android alone, for the tile and the boot receiver. Its
+         * ONLINE may be out of date (see the class comment); screens show [InternetStatus.CHECKING]
+         * until the monitor's own check answers.
+         */
         fun snapshot(context: Context): ConnectionState {
             val app = context.applicationContext
             val cm = app.getSystemService(ConnectivityManager::class.java)
@@ -214,7 +292,8 @@ class ConnectionMonitor(
             val watched = watchedOf(context, tracked)
             val candidates = tracked.filter { it.watched == watched }
             val status = when {
-                candidates.any { it.validated } -> InternetStatus.ONLINE
+                candidates.any { it.validated && !it.checking } -> InternetStatus.ONLINE
+                candidates.any { it.checking } -> InternetStatus.CHECKING
                 candidates.any { it.captive } -> InternetStatus.SIGN_IN_NEEDED
                 candidates.isNotEmpty() -> InternetStatus.NO_INTERNET
                 else -> InternetStatus.DISCONNECTED

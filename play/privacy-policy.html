@@ -18,9 +18,9 @@
 <body>
 <main>
 <h1>BackOnline Privacy Policy</h1>
-<p class="muted">Last updated: 10 November 2026</p>
+<p class="muted">Last updated: 5 December 2026</p>
 
-<p>BackOnline tells you when your internet connection works again. This policy explains what the app does with your data. In short: <strong>BackOnline does not collect, send or share any personal data.</strong></p>
+<p>BackOnline tells you when your internet connection works again. This policy covers BackOnline for Android, Android TV, iPhone and Mac. It explains what the app does with your data. In short: <strong>BackOnline does not collect, send or share any personal data.</strong></p>
 
 <h2>What the app does not do</h2>
 <ul>
@@ -38,19 +38,29 @@
   <li>Your choice of alert style (ring or notification) and, on Android TV, whether automatic alerts are on.</li>
   <li>On Android TV, a list of past outages (start and end times) to show the last 7 days. At most 200 entries are kept.</li>
 </ul>
+<p>On iPhone and Mac it also keeps the time of the last &ldquo;internet is back&rdquo; alert, to show how long the internet was down.</p>
 <p>This data never leaves your device. Uninstalling the app or clearing its data deletes it.</p>
 
 <h2>How it checks the connection</h2>
-<p>BackOnline uses Android's own connection status to know whether you are online. While you are connected without internet, it asks Android to check the connection again every 30 seconds. Android does this check itself, the same way it does for the Wi-Fi icon in your status bar. BackOnline does not contact any server of its own.</p>
+<p><strong>On Android and Android TV</strong>, BackOnline starts from Android's own connection status. Android does not check again on its own while a network looks fine, so BackOnline also opens a connection test page itself: Google's (www.google.com/generate_204), or Cloudflare's (cp.cloudflare.com/generate_204) if Google's does not answer. These are empty pages made for this purpose. Android uses the same kind of page for the Wi-Fi icon in your status bar. BackOnline checks once when you open it, then every 30 seconds while the app is open, while an alert is waiting, or on Android TV while automatic alerts are on. While you are connected without internet, it also asks Android to check the connection again. The request contains no personal data and nothing that identifies you. Like any web request, it reaches Google's or Cloudflare's servers from your IP address, and their privacy policies apply to their servers. BackOnline has no server of its own and keeps nothing from these checks.</p>
+<p><strong>On iPhone and Mac</strong>, the system does not tell apps whether the internet really works. So BackOnline opens Apple&rsquo;s connection test page (captive.apple.com, or www.apple.com if that page does not answer). This is the same page iPhone and Mac use to detect Wi-Fi sign-in pages. It checks about once a minute while you are online, and every 15 to 30 seconds while the internet is down. The request contains no personal data and nothing that identifies you. Like any web request, it reaches Apple&rsquo;s servers from your IP address. Apple&rsquo;s privacy policy applies to Apple&rsquo;s servers. BackOnline keeps nothing from these checks.</p>
 
-<h2>Permissions</h2>
+<h2>Permissions on Android</h2>
 <ul>
   <li><strong>Network state and Wi-Fi state:</strong> to know whether you are connected, and to show signal strength.</li>
-  <li><strong>Internet:</strong> to ask Android to check the connection again. The app has no server.</li>
+  <li><strong>Internet:</strong> to open the connection test page and to ask Android to check the connection again. The app has no server.</li>
   <li><strong>Notifications:</strong> to show that it is waiting and to tell you when the internet is back.</li>
   <li><strong>Foreground service:</strong> to keep waiting while the app is closed.</li>
   <li><strong>Vibrate and wake lock:</strong> to ring when the internet is back.</li>
   <li><strong>Run at startup:</strong> to continue a wait after the device restarts.</li>
+</ul>
+
+<h2>Permissions on iPhone and Mac</h2>
+<ul>
+  <li><strong>Notifications:</strong> to tell you when the internet is back. BackOnline asks the first time you tap &ldquo;Notify me when it is back&rdquo;.</li>
+  <li><strong>Network:</strong> to open Apple&rsquo;s connection test page.</li>
+  <li><strong>Mac only, keep awake:</strong> while BackOnline waits, it stops the Mac from going to sleep by itself. This ends when the wait ends.</li>
+  <li><strong>Mac only, open at login:</strong> only if you turn it on.</li>
 </ul>
 
 <h2>Children</h2>

@@ -16,6 +16,8 @@ object BrandColors {
     val GreenLight = Color(0xFF3CC78D)
     val Amber      = Color(0xFFE0A030)
     val Red        = Color(0xFFD2584C)
+    /** Neutral, readable on light and dark: the status is not known yet */
+    val Checking   = Color(0xFF8A968F)
 
     val LightBackground = Color(0xFFF6F7F5)
     val LightSurface    = Color(0xFFFFFFFF)

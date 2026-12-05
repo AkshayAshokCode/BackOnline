@@ -112,6 +112,7 @@ object AlertNotifications {
     }
 
     private fun waitingStatusRes(state: ConnectionState, isWifiOn: Boolean): Int = when {
+        state.status == InternetStatus.CHECKING -> R.string.notif_status_checking
         state.status == InternetStatus.SIGN_IN_NEEDED -> R.string.notif_status_sign_in
         state.watched == Watched.MOBILE && state.status == InternetStatus.NO_INTERNET -> R.string.notif_status_no_internet_mobile
         state.watched == Watched.MOBILE -> R.string.notif_status_disconnected_mobile

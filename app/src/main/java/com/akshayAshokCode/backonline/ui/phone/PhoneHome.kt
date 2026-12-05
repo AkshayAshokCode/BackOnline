@@ -106,6 +106,7 @@ fun PhoneHome(viewModel: HomeViewModel) {
 
     val isArmed = armedSince != null
     val isOnline = state.blocker == null && state.status == InternetStatus.ONLINE
+    val isChecking = state.blocker == null && state.status == InternetStatus.CHECKING
     val back = lastBack
     val recentlyBack = isOnline && back != null && System.currentTimeMillis() - back.at < RECENTLY_BACK_MS
     val color = statusColor(state)
@@ -171,6 +172,7 @@ fun PhoneHome(viewModel: HomeViewModel) {
             Message(
                 isArmed = isArmed,
                 isOnline = isOnline,
+                isChecking = isChecking,
                 ringMode = ringMode,
                 blocker = state.blocker,
                 signInNeeded = state.status == InternetStatus.SIGN_IN_NEEDED,
@@ -193,6 +195,8 @@ fun PhoneHome(viewModel: HomeViewModel) {
                         text = "✓  " + stringResource(R.string.button_online),
                         enabled = false
                     ) {}
+                    // A few seconds at most; no button until the answer is known
+                    isChecking -> Unit
                     notificationsBlocked ->
                         PrimaryButton(stringResource(R.string.button_notification_settings)) { SystemSettings.openNotifications(context) }
                     else -> {
@@ -219,6 +223,7 @@ fun PhoneHome(viewModel: HomeViewModel) {
 private fun Message(
     isArmed: Boolean,
     isOnline: Boolean,
+    isChecking: Boolean,
     ringMode: Boolean,
     blocker: Blocker?,
     signInNeeded: Boolean,
@@ -253,6 +258,7 @@ private fun Message(
             blocker == Blocker.WIFI_OFF -> Body(stringResource(R.string.wifi_off_hint))
             blocker == Blocker.AIRPLANE_MODE -> Body(stringResource(R.string.airplane_hint))
             isOnline -> Body(stringResource(R.string.online_hint))
+            isChecking -> Unit
             notificationsBlocked -> Body(stringResource(R.string.notifications_off_hint), BrandColors.Amber)
             else -> {
                 if (signInNeeded) Body(stringResource(R.string.sign_in_hint))
