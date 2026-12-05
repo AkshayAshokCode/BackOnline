@@ -1,0 +1,113 @@
+# XcodeGen spec. After changing it, run `xcodegen` in this folder to regenerate BackOnline.xcodeproj.
+name: BackOnline
+options:
+  deploymentTarget:
+    iOS: "17.0"
+    macOS: "14.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    DEVELOPMENT_TEAM: U2P47YSBTF
+    CODE_SIGN_STYLE: Automatic
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+
+# Apple's connectivity check pages are plain HTTP on purpose: a Wi-Fi sign-in page can only take over HTTP
+_ats: &ats
+  NSAppTransportSecurity:
+    NSExceptionDomains:
+      captive.apple.com:
+        NSExceptionAllowsInsecureHTTPLoads: true
+      www.apple.com:
+        NSExceptionAllowsInsecureHTTPLoads: true
+
+_iosInfo: &iosInfo
+  CFBundleDisplayName: BackOnline
+  CFBundleShortVersionString: $(MARKETING_VERSION)
+  CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+  ITSAppUsesNonExemptEncryption: false
+  LSApplicationCategoryType: public.app-category.utilities
+  UILaunchScreen: {}
+  UIApplicationSceneManifest:
+    UIApplicationSupportsMultipleScenes: false
+  UISupportedInterfaceOrientations:
+    - UIInterfaceOrientationPortrait
+  <<: *ats
+
+targets:
+  # App Store build: watches while open on the screen
+  BackOnline-iOS:
+    type: application
+    platform: iOS
+    sources:
+      - Shared
+      - Resources
+      - path: iOS
+        excludes: ["*.plist"]
+    info:
+      path: iOS/Info.plist
+      properties: *iosInfo
+    settings:
+      base:
+        PRODUCT_NAME: BackOnline
+        PRODUCT_BUNDLE_IDENTIFIER: com.akshayAshokCode.backonline
+        TARGETED_DEVICE_FAMILY: "1"
+    scheme: {}
+
+  # Personal build: keeps running while the phone is locked (silent audio). Install from Xcode only;
+  # App Review rejects this use of background audio, so never submit it.
+  BackOnline-iOS-Personal:
+    type: application
+    platform: iOS
+    sources:
+      - Shared
+      - Resources
+      - path: iOS
+        excludes: ["*.plist"]
+    info:
+      path: iOS/Info-Personal.plist
+      properties:
+        <<: *iosInfo
+        CFBundleDisplayName: BackOnline+
+        UIBackgroundModes: [audio]
+    settings:
+      base:
+        PRODUCT_NAME: BackOnlinePersonal
+        PRODUCT_BUNDLE_IDENTIFIER: com.akshayAshokCode.backonline.personal
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: $(inherited) PERSONAL
+    scheme: {}
+
+  # Menu-bar app
+  BackOnline-macOS:
+    type: application
+    platform: macOS
+    sources:
+      - Shared
+      - macOS
+      - path: Resources
+        excludes: [silence.wav]
+    info:
+      path: macOS/Info.plist
+      properties:
+        CFBundleDisplayName: BackOnline
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        ITSAppUsesNonExemptEncryption: false
+        LSApplicationCategoryType: public.app-category.utilities
+        LSUIElement: true
+        <<: *ats
+    entitlements:
+      path: macOS/BackOnline.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.network.client: true
+    settings:
+      base:
+        PRODUCT_NAME: BackOnline
+        PRODUCT_BUNDLE_IDENTIFIER: com.akshayAshokCode.backonline
+        ENABLE_HARDENED_RUNTIME: YES
+    scheme: {}

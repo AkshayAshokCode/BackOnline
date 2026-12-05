@@ -1,0 +1,631 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		048456FA5842234CCD8FDF53 /* BackOnlineMacApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = E377E0EBE5DF03606C324A1D /* BackOnlineMacApp.swift */; };
+		0729E1FFD8A3619E7290F8FD /* alarm.wav in Resources */ = {isa = PBXBuildFile; fileRef = 9D5BFB5B08EE3593C006DADE /* alarm.wav */; };
+		096E677D8475EF62A5F88C05 /* Brand.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3389B284B969C480B0CD1395 /* Brand.swift */; };
+		0F4195B20627C07241C9DF04 /* BackOnlineApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4DC24D7AFB5E13BD00864E00 /* BackOnlineApp.swift */; };
+		1054E3A32C26E4B03AA6A70E /* PulseMark.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1781EB9A0FC1B423631E9DC6 /* PulseMark.swift */; };
+		1FBD2967E604B25D7F41B66C /* BackOnlineApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4DC24D7AFB5E13BD00864E00 /* BackOnlineApp.swift */; };
+		1FE213E6550B8964C6FA10E0 /* silence.wav in Resources */ = {isa = PBXBuildFile; fileRef = 0B32976244DE58AD412912F3 /* silence.wav */; };
+		258F720DA7E8005ADAC0CBE0 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 6CD62CF53D3E77F39D48AFC9 /* Assets.xcassets */; };
+		269C6AC366CD5FBB40EB9190 /* PhoneHome.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC9AB9A7E1F376478B19CCBE /* PhoneHome.swift */; };
+		30CA6B192E8559F418421384 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 7D1EA7F4024B1D4DE696AEDB /* PrivacyInfo.xcprivacy */; };
+		313D66A607ADD08FDB47743C /* Platform.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5901D9AAE321A581C874EC8E /* Platform.swift */; };
+		315CD6C92BCB5E1F10F1B646 /* StatusText.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE75789EC4FAA153D09EDE11 /* StatusText.swift */; };
+		3956B8775D0E269D2FD0B84E /* PulseMark.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1781EB9A0FC1B423631E9DC6 /* PulseMark.swift */; };
+		44368BE75DEEEAFAA6317F89 /* Notifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B78D3941DD5DED817BE69FF /* Notifier.swift */; };
+		46C1C8294458AA9ADE4E53A4 /* PhoneHome.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC9AB9A7E1F376478B19CCBE /* PhoneHome.swift */; };
+		5083A5AC25C5A83D93AFF22A /* StoreSnapshots.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E4495D0E1DF71B702D5F7A1 /* StoreSnapshots.swift */; };
+		5E39D1826F65574C7E51FDAF /* Brand.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3389B284B969C480B0CD1395 /* Brand.swift */; };
+		5E72CFED8C1516FEFD4073E9 /* AlertController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9AC2565E89DCB789D0D92EAF /* AlertController.swift */; };
+		6165D85B0181CD5AFB5DA12E /* alarm.wav in Resources */ = {isa = PBXBuildFile; fileRef = 9D5BFB5B08EE3593C006DADE /* alarm.wav */; };
+		62F1DE9BC71BD1973D714678 /* Brand.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3389B284B969C480B0CD1395 /* Brand.swift */; };
+		6ABAD23E67033EBC82A09CBE /* AlertController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9AC2565E89DCB789D0D92EAF /* AlertController.swift */; };
+		6ACED8E05170473F432B2AD8 /* Notifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B78D3941DD5DED817BE69FF /* Notifier.swift */; };
+		759D425EA190F653712AFFA8 /* StatusText.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE75789EC4FAA153D09EDE11 /* StatusText.swift */; };
+		7CFF9AF1AD885643C32E8CE5 /* Platform.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5901D9AAE321A581C874EC8E /* Platform.swift */; };
+		8018C23F6A24472ADD3F8ACC /* Notifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B78D3941DD5DED817BE69FF /* Notifier.swift */; };
+		902D1423D736463B3BB75971 /* Copy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A083F0FBFDA5A27CE801C95 /* Copy.swift */; };
+		92B70E56034E14F813E33A54 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 7D1EA7F4024B1D4DE696AEDB /* PrivacyInfo.xcprivacy */; };
+		9B55C8CB6D8CCC211508861E /* ConnectionMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF8E5546D64889F741F8F0B2 /* ConnectionMonitor.swift */; };
+		9D993B748D79A6A4B970AFD1 /* Ringer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2CB11AF00D7383E0AE7D3C3F /* Ringer.swift */; };
+		A64A294822B3B4DD82B35591 /* Platform.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F9C9CCB45B5717C26BC48E2 /* Platform.swift */; };
+		B172C00AF5BCC8B53992FEEC /* silence.wav in Resources */ = {isa = PBXBuildFile; fileRef = 0B32976244DE58AD412912F3 /* silence.wav */; };
+		B6A54B20900D6FF74373EF2C /* MenuContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23CD1B32C530967856E4E352 /* MenuContent.swift */; };
+		BD3A9912FACA3F734A5BA278 /* ConnectionMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF8E5546D64889F741F8F0B2 /* ConnectionMonitor.swift */; };
+		C2E7F9B1CC70E51F21CA8853 /* Ringer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2CB11AF00D7383E0AE7D3C3F /* Ringer.swift */; };
+		C45D0AEF3DF09D7FE8C49C76 /* Copy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A083F0FBFDA5A27CE801C95 /* Copy.swift */; };
+		C52C6B2FDCA220C0B308E4F9 /* PulseMark.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1781EB9A0FC1B423631E9DC6 /* PulseMark.swift */; };
+		C8F000014605EB614ED0F3C9 /* AlertController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9AC2565E89DCB789D0D92EAF /* AlertController.swift */; };
+		C9AF8D8278A2050B1CB6CA4F /* Ringer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2CB11AF00D7383E0AE7D3C3F /* Ringer.swift */; };
+		CAF6CDCA47DD9B6A84C0B2CB /* ConnectionMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF8E5546D64889F741F8F0B2 /* ConnectionMonitor.swift */; };
+		CECA7F04490C8B694C3C30F4 /* Copy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A083F0FBFDA5A27CE801C95 /* Copy.swift */; };
+		D18FF787C75DB0820FFD1AA2 /* alarm.wav in Resources */ = {isa = PBXBuildFile; fileRef = 9D5BFB5B08EE3593C006DADE /* alarm.wav */; };
+		D1BD995781C3D3C78486DB11 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = E42AFCE4402F18481F1F590C /* Assets.xcassets */; };
+		D52ECF13A83C8DE6EB6C64D0 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = E42AFCE4402F18481F1F590C /* Assets.xcassets */; };
+		DE1A66556B9F6FC806152E05 /* StatusText.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE75789EC4FAA153D09EDE11 /* StatusText.swift */; };
+		E3BEB054F4420E38C7A4B822 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 7D1EA7F4024B1D4DE696AEDB /* PrivacyInfo.xcprivacy */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		0B32976244DE58AD412912F3 /* silence.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = silence.wav; sourceTree = "<group>"; };
+		1781EB9A0FC1B423631E9DC6 /* PulseMark.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PulseMark.swift; sourceTree = "<group>"; };
+		21EC608A2C9B788205479823 /* BackOnline-iOS.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = "BackOnline-iOS.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		23CD1B32C530967856E4E352 /* MenuContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuContent.swift; sourceTree = "<group>"; };
+		2A083F0FBFDA5A27CE801C95 /* Copy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Copy.swift; sourceTree = "<group>"; };
+		2CB11AF00D7383E0AE7D3C3F /* Ringer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Ringer.swift; sourceTree = "<group>"; };
+		3389B284B969C480B0CD1395 /* Brand.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Brand.swift; sourceTree = "<group>"; };
+		4B78D3941DD5DED817BE69FF /* Notifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Notifier.swift; sourceTree = "<group>"; };
+		4DC24D7AFB5E13BD00864E00 /* BackOnlineApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackOnlineApp.swift; sourceTree = "<group>"; };
+		5901D9AAE321A581C874EC8E /* Platform.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Platform.swift; sourceTree = "<group>"; };
+		600CCB14AB2EA48F28A4D809 /* BackOnline-macOS.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "BackOnline-macOS.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		6CD62CF53D3E77F39D48AFC9 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		6DBA3D9DCB8D7894CC9E886D /* BackOnline.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = BackOnline.entitlements; sourceTree = "<group>"; };
+		7D1EA7F4024B1D4DE696AEDB /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		7F9C9CCB45B5717C26BC48E2 /* Platform.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Platform.swift; sourceTree = "<group>"; };
+		9AC2565E89DCB789D0D92EAF /* AlertController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlertController.swift; sourceTree = "<group>"; };
+		9D5BFB5B08EE3593C006DADE /* alarm.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = alarm.wav; sourceTree = "<group>"; };
+		9E4495D0E1DF71B702D5F7A1 /* StoreSnapshots.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreSnapshots.swift; sourceTree = "<group>"; };
+		CC9AB9A7E1F376478B19CCBE /* PhoneHome.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneHome.swift; sourceTree = "<group>"; };
+		CE75789EC4FAA153D09EDE11 /* StatusText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusText.swift; sourceTree = "<group>"; };
+		D39B30D06CCE9340DB434AB6 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		DC2DC47215DD02B48916F31B /* BackOnline-iOS-Personal.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = "BackOnline-iOS-Personal.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		DF8E5546D64889F741F8F0B2 /* ConnectionMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConnectionMonitor.swift; sourceTree = "<group>"; };
+		E377E0EBE5DF03606C324A1D /* BackOnlineMacApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackOnlineMacApp.swift; sourceTree = "<group>"; };
+		E42AFCE4402F18481F1F590C /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		1A2AF7BCFABC820F4BF7F8C0 /* macOS */ = {
+			isa = PBXGroup;
+			children = (
+				6CD62CF53D3E77F39D48AFC9 /* Assets.xcassets */,
+				6DBA3D9DCB8D7894CC9E886D /* BackOnline.entitlements */,
+				E377E0EBE5DF03606C324A1D /* BackOnlineMacApp.swift */,
+				D39B30D06CCE9340DB434AB6 /* Info.plist */,
+				23CD1B32C530967856E4E352 /* MenuContent.swift */,
+				7F9C9CCB45B5717C26BC48E2 /* Platform.swift */,
+				9E4495D0E1DF71B702D5F7A1 /* StoreSnapshots.swift */,
+			);
+			path = macOS;
+			sourceTree = "<group>";
+		};
+		2962B058CBFE942C1E75E2D6 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				9D5BFB5B08EE3593C006DADE /* alarm.wav */,
+				7D1EA7F4024B1D4DE696AEDB /* PrivacyInfo.xcprivacy */,
+				0B32976244DE58AD412912F3 /* silence.wav */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		3C42359ABB8E3481029AD317 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				DC2DC47215DD02B48916F31B /* BackOnline-iOS-Personal.app */,
+				21EC608A2C9B788205479823 /* BackOnline-iOS.app */,
+				600CCB14AB2EA48F28A4D809 /* BackOnline-macOS.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		3E181379376E36A4530F708B /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				9AC2565E89DCB789D0D92EAF /* AlertController.swift */,
+				3389B284B969C480B0CD1395 /* Brand.swift */,
+				DF8E5546D64889F741F8F0B2 /* ConnectionMonitor.swift */,
+				2A083F0FBFDA5A27CE801C95 /* Copy.swift */,
+				4B78D3941DD5DED817BE69FF /* Notifier.swift */,
+				1781EB9A0FC1B423631E9DC6 /* PulseMark.swift */,
+				2CB11AF00D7383E0AE7D3C3F /* Ringer.swift */,
+				CE75789EC4FAA153D09EDE11 /* StatusText.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		9DA3B959C53393E2D1E4D1B3 = {
+			isa = PBXGroup;
+			children = (
+				C9ED9D63B2B9312DBE80BAAB /* iOS */,
+				1A2AF7BCFABC820F4BF7F8C0 /* macOS */,
+				2962B058CBFE942C1E75E2D6 /* Resources */,
+				3E181379376E36A4530F708B /* Shared */,
+				3C42359ABB8E3481029AD317 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		C9ED9D63B2B9312DBE80BAAB /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				E42AFCE4402F18481F1F590C /* Assets.xcassets */,
+				4DC24D7AFB5E13BD00864E00 /* BackOnlineApp.swift */,
+				CC9AB9A7E1F376478B19CCBE /* PhoneHome.swift */,
+				5901D9AAE321A581C874EC8E /* Platform.swift */,
+			);
+			path = iOS;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		34BFA54F3DE27FED6269ED5F /* BackOnline-iOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DDFB0B6A87FCD2142272E431 /* Build configuration list for PBXNativeTarget "BackOnline-iOS" */;
+			buildPhases = (
+				9CE95025C97E7D3708220D69 /* Sources */,
+				19971471F649C55C9AEA49CB /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "BackOnline-iOS";
+			packageProductDependencies = (
+			);
+			productName = "BackOnline-iOS";
+			productReference = 21EC608A2C9B788205479823 /* BackOnline-iOS.app */;
+			productType = "com.apple.product-type.application";
+		};
+		B43860C0EB81957D2D544FE9 /* BackOnline-macOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A8E2FA6205DDA1110B27A0C8 /* Build configuration list for PBXNativeTarget "BackOnline-macOS" */;
+			buildPhases = (
+				CA0DC275FB9205A90FF8FC86 /* Sources */,
+				C90FFD21BCA6DFA86B126A93 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "BackOnline-macOS";
+			packageProductDependencies = (
+			);
+			productName = "BackOnline-macOS";
+			productReference = 600CCB14AB2EA48F28A4D809 /* BackOnline-macOS.app */;
+			productType = "com.apple.product-type.application";
+		};
+		E5973A8BA11B44907978A094 /* BackOnline-iOS-Personal */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A04A2D04E2E29C2F28139D9B /* Build configuration list for PBXNativeTarget "BackOnline-iOS-Personal" */;
+			buildPhases = (
+				24F611F154AB1AC9EBFB3EE9 /* Sources */,
+				08308B5EE21D456BDB90C912 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "BackOnline-iOS-Personal";
+			packageProductDependencies = (
+			);
+			productName = "BackOnline-iOS-Personal";
+			productReference = DC2DC47215DD02B48916F31B /* BackOnline-iOS-Personal.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		B95FC75F462B7C7D6CD2E57B /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					34BFA54F3DE27FED6269ED5F = {
+						DevelopmentTeam = U2P47YSBTF;
+						ProvisioningStyle = Automatic;
+					};
+					B43860C0EB81957D2D544FE9 = {
+						DevelopmentTeam = U2P47YSBTF;
+						ProvisioningStyle = Automatic;
+					};
+					E5973A8BA11B44907978A094 = {
+						DevelopmentTeam = U2P47YSBTF;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 2A85AD9160C62ABC1196DA68 /* Build configuration list for PBXProject "BackOnline" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 9DA3B959C53393E2D1E4D1B3;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 3C42359ABB8E3481029AD317 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				34BFA54F3DE27FED6269ED5F /* BackOnline-iOS */,
+				E5973A8BA11B44907978A094 /* BackOnline-iOS-Personal */,
+				B43860C0EB81957D2D544FE9 /* BackOnline-macOS */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		08308B5EE21D456BDB90C912 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D52ECF13A83C8DE6EB6C64D0 /* Assets.xcassets in Resources */,
+				92B70E56034E14F813E33A54 /* PrivacyInfo.xcprivacy in Resources */,
+				D18FF787C75DB0820FFD1AA2 /* alarm.wav in Resources */,
+				B172C00AF5BCC8B53992FEEC /* silence.wav in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		19971471F649C55C9AEA49CB /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D1BD995781C3D3C78486DB11 /* Assets.xcassets in Resources */,
+				E3BEB054F4420E38C7A4B822 /* PrivacyInfo.xcprivacy in Resources */,
+				6165D85B0181CD5AFB5DA12E /* alarm.wav in Resources */,
+				1FE213E6550B8964C6FA10E0 /* silence.wav in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C90FFD21BCA6DFA86B126A93 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				258F720DA7E8005ADAC0CBE0 /* Assets.xcassets in Resources */,
+				30CA6B192E8559F418421384 /* PrivacyInfo.xcprivacy in Resources */,
+				0729E1FFD8A3619E7290F8FD /* alarm.wav in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		24F611F154AB1AC9EBFB3EE9 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5E72CFED8C1516FEFD4073E9 /* AlertController.swift in Sources */,
+				1FBD2967E604B25D7F41B66C /* BackOnlineApp.swift in Sources */,
+				62F1DE9BC71BD1973D714678 /* Brand.swift in Sources */,
+				CAF6CDCA47DD9B6A84C0B2CB /* ConnectionMonitor.swift in Sources */,
+				902D1423D736463B3BB75971 /* Copy.swift in Sources */,
+				6ACED8E05170473F432B2AD8 /* Notifier.swift in Sources */,
+				46C1C8294458AA9ADE4E53A4 /* PhoneHome.swift in Sources */,
+				313D66A607ADD08FDB47743C /* Platform.swift in Sources */,
+				C52C6B2FDCA220C0B308E4F9 /* PulseMark.swift in Sources */,
+				C2E7F9B1CC70E51F21CA8853 /* Ringer.swift in Sources */,
+				315CD6C92BCB5E1F10F1B646 /* StatusText.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9CE95025C97E7D3708220D69 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C8F000014605EB614ED0F3C9 /* AlertController.swift in Sources */,
+				0F4195B20627C07241C9DF04 /* BackOnlineApp.swift in Sources */,
+				5E39D1826F65574C7E51FDAF /* Brand.swift in Sources */,
+				9B55C8CB6D8CCC211508861E /* ConnectionMonitor.swift in Sources */,
+				CECA7F04490C8B694C3C30F4 /* Copy.swift in Sources */,
+				8018C23F6A24472ADD3F8ACC /* Notifier.swift in Sources */,
+				269C6AC366CD5FBB40EB9190 /* PhoneHome.swift in Sources */,
+				7CFF9AF1AD885643C32E8CE5 /* Platform.swift in Sources */,
+				3956B8775D0E269D2FD0B84E /* PulseMark.swift in Sources */,
+				C9AF8D8278A2050B1CB6CA4F /* Ringer.swift in Sources */,
+				759D425EA190F653712AFFA8 /* StatusText.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CA0DC275FB9205A90FF8FC86 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6ABAD23E67033EBC82A09CBE /* AlertController.swift in Sources */,
+				048456FA5842234CCD8FDF53 /* BackOnlineMacApp.swift in Sources */,
+				096E677D8475EF62A5F88C05 /* Brand.swift in Sources */,
+				BD3A9912FACA3F734A5BA278 /* ConnectionMonitor.swift in Sources */,
+				C45D0AEF3DF09D7FE8C49C76 /* Copy.swift in Sources */,
+				B6A54B20900D6FF74373EF2C /* MenuContent.swift in Sources */,
+				44368BE75DEEEAFAA6317F89 /* Notifier.swift in Sources */,
+				A64A294822B3B4DD82B35591 /* Platform.swift in Sources */,
+				1054E3A32C26E4B03AA6A70E /* PulseMark.swift in Sources */,
+				9D993B748D79A6A4B970AFD1 /* Ringer.swift in Sources */,
+				DE1A66556B9F6FC806152E05 /* StatusText.swift in Sources */,
+				5083A5AC25C5A83D93AFF22A /* StoreSnapshots.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		1B3C9B1207A34DDBF582A597 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = U2P47YSBTF;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		1B849B2E7B4CA9A4028E892C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = "iOS/Info-Personal.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.akshayAshokCode.backonline.personal;
+				PRODUCT_NAME = BackOnlinePersonal;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) PERSONAL";
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		35B9A598A676A1C8E34F3A29 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = macOS/BackOnline.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = macOS/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.akshayAshokCode.backonline;
+				PRODUCT_NAME = BackOnline;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		5689E8A7DCE3AB57093C56E6 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = "iOS/Info-Personal.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.akshayAshokCode.backonline.personal;
+				PRODUCT_NAME = BackOnlinePersonal;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) PERSONAL";
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		630031DFF5B54C13538CEBAC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = U2P47YSBTF;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		9ABF6DECD9E9814B4831475E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = macOS/BackOnline.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = macOS/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.akshayAshokCode.backonline;
+				PRODUCT_NAME = BackOnline;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		CE1F5ACEFA2B0E50DDD6E0A8 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = iOS/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.akshayAshokCode.backonline;
+				PRODUCT_NAME = BackOnline;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		EC4F558744482437176CBBCC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = iOS/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.akshayAshokCode.backonline;
+				PRODUCT_NAME = BackOnline;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		2A85AD9160C62ABC1196DA68 /* Build configuration list for PBXProject "BackOnline" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1B3C9B1207A34DDBF582A597 /* Debug */,
+				630031DFF5B54C13538CEBAC /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A04A2D04E2E29C2F28139D9B /* Build configuration list for PBXNativeTarget "BackOnline-iOS-Personal" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5689E8A7DCE3AB57093C56E6 /* Debug */,
+				1B849B2E7B4CA9A4028E892C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A8E2FA6205DDA1110B27A0C8 /* Build configuration list for PBXNativeTarget "BackOnline-macOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9ABF6DECD9E9814B4831475E /* Debug */,
+				35B9A598A676A1C8E34F3A29 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		DDFB0B6A87FCD2142272E431 /* Build configuration list for PBXNativeTarget "BackOnline-iOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				EC4F558744482437176CBBCC /* Debug */,
+				CE1F5ACEFA2B0E50DDD6E0A8 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = B95FC75F462B7C7D6CD2E57B /* Project object */;
+}
