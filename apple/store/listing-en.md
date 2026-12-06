@@ -108,10 +108,11 @@ First version for iPhone.
 2026 Akshay Ashok
 ```
 
-### Screenshots: iPhone 6.9" display
+### Screenshots: iPhone with Dynamic Island (medium display)
 
-Upload in this order from `store/screenshots/`: `iphone-1.png`, `iphone-2.png`, `iphone-3.png` (1320 × 2868).
-App Store Connect scales them down for smaller iPhones, so no other sizes are needed.
+Upload in this order from `store/screenshots/iphone-6.3/`: `iphone-1.png`, `iphone-2.png`, `iphone-3.png`
+(1206 × 2622, the size App Store Connect asks for). App Store Connect scales them for other iPhones.
+The 1320 × 2868 versions in `store/screenshots/` are for a 6.9" slot, if App Store Connect asks for one.
 
 ## macOS version page
 

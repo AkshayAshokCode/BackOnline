@@ -5,8 +5,9 @@ Internet down? Get an alarm or a notification the moment your connection is back
 For Android, Android TV, iPhone and Mac.
 
 <a href="https://play.google.com/store/apps/details?id=com.akshayAshokCode.backonline"><img alt="Get it on Google Play" src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" height="80"></a>
+<a href="https://apps.apple.com/app/id6843573468"><img alt="Download on the App Store" src="https://tools.applemarketingtools.com/api/badges/download-on-the-app-store/black/en-us" height="54"></a>
 
-iPhone and Mac: coming soon to the App Store.
+Mac: coming soon to the Mac App Store.
 
 ![BackOnline](play/graphics/feature-graphic.png)
 

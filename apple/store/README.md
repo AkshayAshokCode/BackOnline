@@ -98,7 +98,7 @@ compliance is answered in Info.plist (`ITSAppUsesNonExemptEncryption = NO`), so 
 
 **iOS App → 1.0.0** and **macOS App → 1.0.0**, each:
 
-1. Screenshots (iPhone 6.9" / Mac) from `store/screenshots/`.
+1. Screenshots: iPhone from `store/screenshots/iphone-6.3/` (1206 × 2622), Mac from `store/screenshots/`.
 2. Promotional text, description, keywords, support URL, marketing URL, copyright: from the listing.
 3. **Build**: pick the uploaded build.
 4. **App Review Information**: sign-in not required, your contact details, and the review notes from
