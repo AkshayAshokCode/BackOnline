@@ -6,10 +6,6 @@ in-app purchase would work on both (universal purchase).
 
 Text to paste: [listing-en.md](listing-en.md). Screenshots: [screenshots/](screenshots/).
 
-Never upload `BackOnline-iOS-Personal` (BackOnline+). It keeps running in the background with silent
-audio, and App Review rejects that. It has its own bundle ID, so it cannot be uploaded by mistake to
-this app record.
-
 ## 1. Before you start (once)
 
 1. Push this repo, so these pages are live (GitHub Pages):
@@ -38,6 +34,13 @@ App Store Connect → **Apps → + → New App**
 | User access | Full access |
 
 ## 3. Upload the builds
+
+### A ready-made iPhone package
+
+`apple/build/export/BackOnline-iOS/BackOnline.ipa` (version 1.0.0, build 1) is already signed for the
+App Store. To upload it, install Apple's free **Transporter** app from the Mac App Store, sign in
+with your Apple Account, drag the `.ipa` in, and click **Deliver**. The folder is not in git, so
+rebuild it with the terminal commands below after any change.
 
 ### With Xcode (simplest)
 
@@ -68,8 +71,8 @@ Processing takes 5 to 30 minutes. Apple emails you if a build has a problem.
 ### Test on your iPhone first (recommended)
 
 App Store Connect → **TestFlight**: the iOS build appears there. Install the **TestFlight** app on your
-iPhone and test the store build on a real outage. It behaves like the App Store version: it watches
-only while open.
+iPhone and test the store build on a real outage, with the phone locked. Also check that a phone call
+during the wait does not stop it.
 
 ## 4. App Information (shared by iPhone and Mac)
 
@@ -99,7 +102,10 @@ compliance is answered in Info.plist (`ITSAppUsesNonExemptEncryption = NO`), so 
 2. Promotional text, description, keywords, support URL, marketing URL, copyright: from the listing.
 3. **Build**: pick the uploaded build.
 4. **App Review Information**: sign-in not required, your contact details, and the review notes from
-   the listing. The notes matter: they explain why the app loads `http://captive.apple.com` and what
+   the listing. **iOS: attach a screen recording** (App Review Information → Attachment) of a real
+   iPhone: tap "Test the alarm", lock the phone, and the alarm plays on the lock screen. Developers
+   rejected under 2.5.4 report that reviewers "could not locate" the audio feature, and that a
+   recording helped. Record with Control Center → Screen Recording, microphone on so the sound is in it. The notes matter: they explain why the app loads `http://captive.apple.com` and what
    the Mac's keep-awake does.
 5. Version release: **Manually release this version** if you want to choose the launch day, or
    **Automatically**.
@@ -111,8 +117,13 @@ go in one submission. Review usually takes 1 to 2 days.
 
 ## Most likely questions from App Review
 
-- **"The app must work in the background"**: it does not claim to. The description and the screen
-  both say to keep it open on iPhone. Reply with the Notes text.
+- **Guideline 2.5.4 (background audio)**: the most likely question. Apple allows background audio
+  for apps that play audible content. Reply that BackOnline is an alarm: it must play a loud, looping
+  alarm at an unknown time with the phone locked, which a notification cannot do; the audio session is
+  active only between "Notify me when it is back" and the alarm (12 hours at most), and mixes with
+  other audio. If Apple still says no, the fallback is to remove `UIBackgroundModes` and go back to
+  "keep it open on the screen" (the version in git history before this change); the rest of the app
+  stays the same.
 - **Guideline 4.2 (minimum functionality)**: the review notes show the full flow. If needed, reply
   that it detects real internet loss (not only Wi-Fi loss), recognises Wi-Fi sign-in pages, and rings
   when the connection really works.

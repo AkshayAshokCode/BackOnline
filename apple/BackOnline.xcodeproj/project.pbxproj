@@ -12,44 +12,29 @@
 		096E677D8475EF62A5F88C05 /* Brand.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3389B284B969C480B0CD1395 /* Brand.swift */; };
 		0F4195B20627C07241C9DF04 /* BackOnlineApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4DC24D7AFB5E13BD00864E00 /* BackOnlineApp.swift */; };
 		1054E3A32C26E4B03AA6A70E /* PulseMark.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1781EB9A0FC1B423631E9DC6 /* PulseMark.swift */; };
-		1FBD2967E604B25D7F41B66C /* BackOnlineApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4DC24D7AFB5E13BD00864E00 /* BackOnlineApp.swift */; };
 		1FE213E6550B8964C6FA10E0 /* silence.wav in Resources */ = {isa = PBXBuildFile; fileRef = 0B32976244DE58AD412912F3 /* silence.wav */; };
 		258F720DA7E8005ADAC0CBE0 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 6CD62CF53D3E77F39D48AFC9 /* Assets.xcassets */; };
 		269C6AC366CD5FBB40EB9190 /* PhoneHome.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC9AB9A7E1F376478B19CCBE /* PhoneHome.swift */; };
 		30CA6B192E8559F418421384 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 7D1EA7F4024B1D4DE696AEDB /* PrivacyInfo.xcprivacy */; };
-		313D66A607ADD08FDB47743C /* Platform.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5901D9AAE321A581C874EC8E /* Platform.swift */; };
-		315CD6C92BCB5E1F10F1B646 /* StatusText.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE75789EC4FAA153D09EDE11 /* StatusText.swift */; };
 		3956B8775D0E269D2FD0B84E /* PulseMark.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1781EB9A0FC1B423631E9DC6 /* PulseMark.swift */; };
 		44368BE75DEEEAFAA6317F89 /* Notifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B78D3941DD5DED817BE69FF /* Notifier.swift */; };
-		46C1C8294458AA9ADE4E53A4 /* PhoneHome.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC9AB9A7E1F376478B19CCBE /* PhoneHome.swift */; };
 		5083A5AC25C5A83D93AFF22A /* StoreSnapshots.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E4495D0E1DF71B702D5F7A1 /* StoreSnapshots.swift */; };
 		5E39D1826F65574C7E51FDAF /* Brand.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3389B284B969C480B0CD1395 /* Brand.swift */; };
-		5E72CFED8C1516FEFD4073E9 /* AlertController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9AC2565E89DCB789D0D92EAF /* AlertController.swift */; };
 		6165D85B0181CD5AFB5DA12E /* alarm.wav in Resources */ = {isa = PBXBuildFile; fileRef = 9D5BFB5B08EE3593C006DADE /* alarm.wav */; };
-		62F1DE9BC71BD1973D714678 /* Brand.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3389B284B969C480B0CD1395 /* Brand.swift */; };
 		6ABAD23E67033EBC82A09CBE /* AlertController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9AC2565E89DCB789D0D92EAF /* AlertController.swift */; };
-		6ACED8E05170473F432B2AD8 /* Notifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B78D3941DD5DED817BE69FF /* Notifier.swift */; };
 		759D425EA190F653712AFFA8 /* StatusText.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE75789EC4FAA153D09EDE11 /* StatusText.swift */; };
 		7CFF9AF1AD885643C32E8CE5 /* Platform.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5901D9AAE321A581C874EC8E /* Platform.swift */; };
 		8018C23F6A24472ADD3F8ACC /* Notifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B78D3941DD5DED817BE69FF /* Notifier.swift */; };
-		902D1423D736463B3BB75971 /* Copy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A083F0FBFDA5A27CE801C95 /* Copy.swift */; };
-		92B70E56034E14F813E33A54 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 7D1EA7F4024B1D4DE696AEDB /* PrivacyInfo.xcprivacy */; };
 		9B55C8CB6D8CCC211508861E /* ConnectionMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF8E5546D64889F741F8F0B2 /* ConnectionMonitor.swift */; };
 		9D993B748D79A6A4B970AFD1 /* Ringer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2CB11AF00D7383E0AE7D3C3F /* Ringer.swift */; };
 		A64A294822B3B4DD82B35591 /* Platform.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F9C9CCB45B5717C26BC48E2 /* Platform.swift */; };
-		B172C00AF5BCC8B53992FEEC /* silence.wav in Resources */ = {isa = PBXBuildFile; fileRef = 0B32976244DE58AD412912F3 /* silence.wav */; };
 		B6A54B20900D6FF74373EF2C /* MenuContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23CD1B32C530967856E4E352 /* MenuContent.swift */; };
 		BD3A9912FACA3F734A5BA278 /* ConnectionMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF8E5546D64889F741F8F0B2 /* ConnectionMonitor.swift */; };
-		C2E7F9B1CC70E51F21CA8853 /* Ringer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2CB11AF00D7383E0AE7D3C3F /* Ringer.swift */; };
 		C45D0AEF3DF09D7FE8C49C76 /* Copy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A083F0FBFDA5A27CE801C95 /* Copy.swift */; };
-		C52C6B2FDCA220C0B308E4F9 /* PulseMark.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1781EB9A0FC1B423631E9DC6 /* PulseMark.swift */; };
 		C8F000014605EB614ED0F3C9 /* AlertController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9AC2565E89DCB789D0D92EAF /* AlertController.swift */; };
 		C9AF8D8278A2050B1CB6CA4F /* Ringer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2CB11AF00D7383E0AE7D3C3F /* Ringer.swift */; };
-		CAF6CDCA47DD9B6A84C0B2CB /* ConnectionMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF8E5546D64889F741F8F0B2 /* ConnectionMonitor.swift */; };
 		CECA7F04490C8B694C3C30F4 /* Copy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A083F0FBFDA5A27CE801C95 /* Copy.swift */; };
-		D18FF787C75DB0820FFD1AA2 /* alarm.wav in Resources */ = {isa = PBXBuildFile; fileRef = 9D5BFB5B08EE3593C006DADE /* alarm.wav */; };
 		D1BD995781C3D3C78486DB11 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = E42AFCE4402F18481F1F590C /* Assets.xcassets */; };
-		D52ECF13A83C8DE6EB6C64D0 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = E42AFCE4402F18481F1F590C /* Assets.xcassets */; };
 		DE1A66556B9F6FC806152E05 /* StatusText.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE75789EC4FAA153D09EDE11 /* StatusText.swift */; };
 		E3BEB054F4420E38C7A4B822 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 7D1EA7F4024B1D4DE696AEDB /* PrivacyInfo.xcprivacy */; };
 /* End PBXBuildFile section */
@@ -76,7 +61,6 @@
 		CC9AB9A7E1F376478B19CCBE /* PhoneHome.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneHome.swift; sourceTree = "<group>"; };
 		CE75789EC4FAA153D09EDE11 /* StatusText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusText.swift; sourceTree = "<group>"; };
 		D39B30D06CCE9340DB434AB6 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
-		DC2DC47215DD02B48916F31B /* BackOnline-iOS-Personal.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = "BackOnline-iOS-Personal.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		DF8E5546D64889F741F8F0B2 /* ConnectionMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConnectionMonitor.swift; sourceTree = "<group>"; };
 		E377E0EBE5DF03606C324A1D /* BackOnlineMacApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackOnlineMacApp.swift; sourceTree = "<group>"; };
 		E42AFCE4402F18481F1F590C /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -110,7 +94,6 @@
 		3C42359ABB8E3481029AD317 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				DC2DC47215DD02B48916F31B /* BackOnline-iOS-Personal.app */,
 				21EC608A2C9B788205479823 /* BackOnline-iOS.app */,
 				600CCB14AB2EA48F28A4D809 /* BackOnline-macOS.app */,
 			);
@@ -193,24 +176,6 @@
 			productReference = 600CCB14AB2EA48F28A4D809 /* BackOnline-macOS.app */;
 			productType = "com.apple.product-type.application";
 		};
-		E5973A8BA11B44907978A094 /* BackOnline-iOS-Personal */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = A04A2D04E2E29C2F28139D9B /* Build configuration list for PBXNativeTarget "BackOnline-iOS-Personal" */;
-			buildPhases = (
-				24F611F154AB1AC9EBFB3EE9 /* Sources */,
-				08308B5EE21D456BDB90C912 /* Resources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-			);
-			name = "BackOnline-iOS-Personal";
-			packageProductDependencies = (
-			);
-			productName = "BackOnline-iOS-Personal";
-			productReference = DC2DC47215DD02B48916F31B /* BackOnline-iOS-Personal.app */;
-			productType = "com.apple.product-type.application";
-		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -225,10 +190,6 @@
 						ProvisioningStyle = Automatic;
 					};
 					B43860C0EB81957D2D544FE9 = {
-						DevelopmentTeam = U2P47YSBTF;
-						ProvisioningStyle = Automatic;
-					};
-					E5973A8BA11B44907978A094 = {
 						DevelopmentTeam = U2P47YSBTF;
 						ProvisioningStyle = Automatic;
 					};
@@ -249,24 +210,12 @@
 			projectRoot = "";
 			targets = (
 				34BFA54F3DE27FED6269ED5F /* BackOnline-iOS */,
-				E5973A8BA11B44907978A094 /* BackOnline-iOS-Personal */,
 				B43860C0EB81957D2D544FE9 /* BackOnline-macOS */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		08308B5EE21D456BDB90C912 /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				D52ECF13A83C8DE6EB6C64D0 /* Assets.xcassets in Resources */,
-				92B70E56034E14F813E33A54 /* PrivacyInfo.xcprivacy in Resources */,
-				D18FF787C75DB0820FFD1AA2 /* alarm.wav in Resources */,
-				B172C00AF5BCC8B53992FEEC /* silence.wav in Resources */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		19971471F649C55C9AEA49CB /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -291,24 +240,6 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
-		24F611F154AB1AC9EBFB3EE9 /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				5E72CFED8C1516FEFD4073E9 /* AlertController.swift in Sources */,
-				1FBD2967E604B25D7F41B66C /* BackOnlineApp.swift in Sources */,
-				62F1DE9BC71BD1973D714678 /* Brand.swift in Sources */,
-				CAF6CDCA47DD9B6A84C0B2CB /* ConnectionMonitor.swift in Sources */,
-				902D1423D736463B3BB75971 /* Copy.swift in Sources */,
-				6ACED8E05170473F432B2AD8 /* Notifier.swift in Sources */,
-				46C1C8294458AA9ADE4E53A4 /* PhoneHome.swift in Sources */,
-				313D66A607ADD08FDB47743C /* Platform.swift in Sources */,
-				C52C6B2FDCA220C0B308E4F9 /* PulseMark.swift in Sources */,
-				C2E7F9B1CC70E51F21CA8853 /* Ringer.swift in Sources */,
-				315CD6C92BCB5E1F10F1B646 /* StatusText.swift in Sources */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		9CE95025C97E7D3708220D69 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -418,24 +349,6 @@
 			};
 			name = Debug;
 		};
-		1B849B2E7B4CA9A4028E892C /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGN_IDENTITY = "iPhone Developer";
-				INFOPLIST_FILE = "iOS/Info-Personal.plist";
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.akshayAshokCode.backonline.personal;
-				PRODUCT_NAME = BackOnlinePersonal;
-				SDKROOT = iphoneos;
-				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) PERSONAL";
-				TARGETED_DEVICE_FAMILY = 1;
-			};
-			name = Release;
-		};
 		35B9A598A676A1C8E34F3A29 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -453,24 +366,6 @@
 				SDKROOT = macosx;
 			};
 			name = Release;
-		};
-		5689E8A7DCE3AB57093C56E6 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGN_IDENTITY = "iPhone Developer";
-				INFOPLIST_FILE = "iOS/Info-Personal.plist";
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.akshayAshokCode.backonline.personal;
-				PRODUCT_NAME = BackOnlinePersonal;
-				SDKROOT = iphoneos;
-				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) PERSONAL";
-				TARGETED_DEVICE_FAMILY = 1;
-			};
-			name = Debug;
 		};
 		630031DFF5B54C13538CEBAC /* Release */ = {
 			isa = XCBuildConfiguration;
@@ -594,15 +489,6 @@
 			buildConfigurations = (
 				1B3C9B1207A34DDBF582A597 /* Debug */,
 				630031DFF5B54C13538CEBAC /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Debug;
-		};
-		A04A2D04E2E29C2F28139D9B /* Build configuration list for PBXNativeTarget "BackOnline-iOS-Personal" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				5689E8A7DCE3AB57093C56E6 /* Debug */,
-				1B849B2E7B4CA9A4028E892C /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;

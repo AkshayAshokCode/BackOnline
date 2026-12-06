@@ -5,36 +5,36 @@ import UIKit
  * iPhone side of waiting and ringing.
  *
  * iOS freezes an app a few seconds after it leaves the screen, and has no foreground service like
- * Android. So there are two builds:
- * - App Store build: watches while BackOnline is open on the screen, and keeps the screen on.
- * - Personal build (PERSONAL flag, installed from Xcode, never submitted): keeps a silent audio
- *   session open so iOS lets it run while the phone is locked.
+ * Android. While BackOnline waits, it keeps an audio session open (background mode "audio") with a
+ * silent loop, so iOS lets it keep checking with the phone locked, ready to play the alarm. The loop
+ * mixes with other audio, so music keeps playing.
  */
 @MainActor
 enum Platform {
-    #if PERSONAL
-    static let closedMeansPaused = false
-    #else
-    static let closedMeansPaused = true
-    #endif
-
     static let missedText = String(localized: "BackOnline was closed, so it could not alert you. The internet is back now.")
 
-    static func attach(_ controller: AlertController) {}
+    private static var terminateObserver: NSObjectProtocol?
+
+    static func attach(_ controller: AlertController) {
+        // Swiped away in the app switcher: iOS ends the app, so the wait stops until it is opened again
+        terminateObserver = NotificationCenter.default.addObserver(
+            forName: UIApplication.willTerminateNotification, object: nil, queue: .main
+        ) { [weak controller] _ in
+            MainActor.assumeIsolated {
+                if controller?.isArmed == true { Notifier.shared.postClosedWarning() }
+            }
+        }
+    }
+
+    /// False when iOS froze BackOnline while it was away (the audio stopped), so it may have missed the moment.
+    static var watchedWhileAway: Bool { KeepAlive.shared.isPlaying }
 
     static func waitingStarted() {
-        #if PERSONAL
         KeepAlive.shared.start()
-        #else
-        UIApplication.shared.isIdleTimerDisabled = true
-        #endif
     }
 
     static func waitingEnded() {
-        #if PERSONAL
         KeepAlive.shared.stop()
-        #endif
-        if !Ringer.isPlaying { UIApplication.shared.isIdleTimerDisabled = false }
     }
 
     static func ringStarted(_ controller: AlertController) {
@@ -45,7 +45,7 @@ enum Platform {
         UIApplication.shared.isIdleTimerDisabled = false
     }
 
-    /// The alarm stopped: release the audio session unless the silent keep-alive still needs it
+    /// The alarm stopped: release the audio session unless the wait still needs it
     static func audioFinished() {
         if !KeepAlive.shared.isRunning {
             try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
@@ -53,7 +53,7 @@ enum Platform {
     }
 }
 
-/// Personal build only: plays silence in a loop so iOS keeps BackOnline running while the phone is locked.
+/// Plays silence in a loop while BackOnline waits, so iOS keeps it running with the phone locked.
 @MainActor
 final class KeepAlive {
     static let shared = KeepAlive()
@@ -62,8 +62,11 @@ final class KeepAlive {
     private var player: AVAudioPlayer?
     private var observer: NSObjectProtocol?
 
+    var isPlaying: Bool { player?.isPlaying == true }
+
     func start() {
-        guard !isRunning, let url = Bundle.main.url(forResource: "silence", withExtension: "wav") else { return }
+        guard let url = Bundle.main.url(forResource: "silence", withExtension: "wav") else { return }
+        guard !isRunning else { return resume() }
         isRunning = true
         let session = AVAudioSession.sharedInstance()
         // Mixes with other audio, so the user's music keeps playing
@@ -95,8 +98,10 @@ final class KeepAlive {
         }
     }
 
-    private func resume() {
-        guard isRunning else { return }
+    /// Plays again after an interruption, or when the app opens and the loop had stopped.
+    func resume() {
+        guard isRunning, !isPlaying else { return }
+        try? AVAudioSession.sharedInstance().setCategory(.playback, options: [.mixWithOthers])
         try? AVAudioSession.sharedInstance().setActive(true)
         player?.play()
     }

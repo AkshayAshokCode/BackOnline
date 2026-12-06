@@ -35,9 +35,8 @@ final class Notifier: NSObject, UNUserNotificationCenterDelegate {
     }
 
     /// Ring style: the app plays the alarm, so the notification itself is silent
-    func postRinging(waited: String, line: String) {
-        post(id: ID.ringing, title: String(localized: "✓ The internet is back!"), body: "\(waited). \(line)",
-             sound: nil, category: ID.ringCategory)
+    func postRinging(title: String, body: String) {
+        post(id: ID.ringing, title: title, body: body, sound: nil, category: ID.ringCategory)
     }
 
     /// Notification style, or a quiet record of a moment the user may have missed
@@ -54,7 +53,7 @@ final class Notifier: NSObject, UNUserNotificationCenterDelegate {
     /// iPhone App Store build: iOS stops BackOnline when it leaves the screen
     func postClosedWarning() {
         post(id: ID.closed, title: String(localized: "BackOnline is not watching"),
-             body: String(localized: "It can only watch while it is open on the screen. Open it again to keep waiting."),
+             body: String(localized: "BackOnline was closed, so it stopped waiting. Open it again to keep waiting."),
              sound: .default)
     }
 

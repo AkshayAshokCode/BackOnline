@@ -9,8 +9,6 @@ struct BackResult: Codable {
 
 /// Shown after BackOnline could not watch for a while (iPhone app closed, Mac asleep).
 enum PauseNotice {
-    /// Still down: the wait continues, but the user should keep the app open
-    case keepOpen
     /// The internet came back while BackOnline could not watch, so there was no alert
     case missed
 }
@@ -28,6 +26,9 @@ final class AlertController {
     /// "Back online" stays the headline for this long after the alert fired
     static let recentlyBackWindow: TimeInterval = 30 * 60
     static let longOutage: TimeInterval = 60 * 60
+    /// Time to lock the phone before the test alarm rings
+    static let testDelay: TimeInterval = 10
+    static let testRingSeconds: TimeInterval = 20
 
     private(set) var connection = ConnectionState.checking
     private(set) var armedSince: Date?
@@ -35,6 +36,10 @@ final class AlertController {
     private(set) var lastBack: BackResult?
     private(set) var backLine = ""
     private(set) var notice: PauseNotice?
+    /// "Test the alarm": when the test ring starts
+    private(set) var testAt: Date?
+    /// The current ring is a test, not the internet coming back
+    private(set) var isTestRing = false
 
     /// Ring (default) or a normal notification
     var ringMode: Bool {
@@ -48,6 +53,7 @@ final class AlertController {
     @ObservationIgnored private var watchHome = true
     @ObservationIgnored private var timeoutTask: Task<Void, Never>?
     @ObservationIgnored private var ringTask: Task<Void, Never>?
+    @ObservationIgnored private var testTask: Task<Void, Never>?
     /**
      * BackOnline may have missed the moment (the app was closed, the Mac was asleep). The next check
      * decides: still down, keep waiting; already back, tell the user quietly instead of ringing late.
@@ -74,6 +80,7 @@ final class AlertController {
     }
 
     var isArmed: Bool { armedSince != nil }
+    var isTesting: Bool { testAt != nil }
     var isOnline: Bool { connection.status == .online }
 
     var recentlyBack: Bool {
@@ -85,12 +92,8 @@ final class AlertController {
 
     func arm() {
         guard !isArmed, !isRinging else { return }
-        #if DEBUG
-        // Tests: `-noPermissionPrompt YES` keeps the system prompt from covering the screen
-        if !defaults.bool(forKey: "noPermissionPrompt") { Notifier.shared.requestPermission() }
-        #else
-        Notifier.shared.requestPermission()
-        #endif
+        cancelTest()
+        requestPermission()
         var now = Date()
         #if DEBUG
         // Store screenshots: `-fakeWaitedMinutes 42` shows "Back after 42 minutes"
@@ -109,6 +112,47 @@ final class AlertController {
         finishWaiting()
     }
 
+    /**
+     * Rings in [testDelay] seconds, exactly as when the internet comes back, so the user can lock the
+     * phone and check they hear it (volume, silent switch, lock screen).
+     */
+    func testAlarm() {
+        guard !isArmed, !isRinging, !isTesting else { return }
+        requestPermission()
+        testAt = Date().addingTimeInterval(Self.testDelay)
+        // Same as a real wait: on iPhone this keeps BackOnline running with the phone locked
+        Platform.waitingStarted()
+        testTask = Task { [weak self] in
+            try? await Task.sleep(for: .seconds(Self.testDelay))
+            guard !Task.isCancelled, let self else { return }
+            self.isTestRing = true
+            self.backLine = String(localized: "This is how BackOnline rings when the internet is back.")
+            self.startRinging(title: String(localized: "🔔 Test alarm"), body: self.backLine, seconds: Self.testRingSeconds)
+            self.endTest()
+        }
+    }
+
+    func cancelTest() {
+        guard isTesting else { return }
+        testTask?.cancel()
+        endTest()
+    }
+
+    private func endTest() {
+        testTask = nil
+        testAt = nil
+        if !isArmed { Platform.waitingEnded() }
+    }
+
+    private func requestPermission() {
+        #if DEBUG
+        // Tests: `-noPermissionPrompt YES` keeps the system prompt from covering the screen
+        if !defaults.bool(forKey: "noPermissionPrompt") { Notifier.shared.requestPermission() }
+        #else
+        Notifier.shared.requestPermission()
+        #endif
+    }
+
     func stopRinging() {
         if isRinging { finishRinging(userSawIt: true) }
     }
@@ -116,14 +160,14 @@ final class AlertController {
     /// The iPhone app opened, or the Mac woke from sleep.
     func resumed(stopRing: Bool) {
         if stopRing { stopRinging() }
-        if isArmed { checkAfterPause = true }
+        // Only if BackOnline could not watch meanwhile (iPhone frozen, Mac asleep): then it may have
+        // missed the moment, and must not ring late
+        if isArmed && !Platform.watchedWhileAway {
+            checkAfterPause = true
+            Platform.waitingStarted()
+        }
         Notifier.shared.removeClosedWarning()
         monitor.refresh()
-    }
-
-    /// The iPhone app left the screen.
-    func appClosed() {
-        if isArmed && Platform.closedMeansPaused { Notifier.shared.postClosedWarning() }
     }
 
     // MARK: - Waiting
@@ -162,7 +206,6 @@ final class AlertController {
         timeoutTask = nil
         armedSince = nil
         checkAfterPause = false
-        if notice == .keepOpen { notice = nil }
         defaults.removeObject(forKey: Keys.armedAt)
         monitor.waiting = false
         Platform.waitingEnded()
@@ -180,16 +223,19 @@ final class AlertController {
             Self.didAutoArm = true
             arm()
         }
+        // Testing: `-autoTest YES` starts "Test the alarm" on the first result
+        if defaults.bool(forKey: "autoTest") && !Self.didAutoArm && state.status != .checking {
+            Self.didAutoArm = true
+            testAlarm()
+        }
         #endif
-        guard let since = armedSince else { return }
+        // A wait is decided only by a real answer, so "may have missed it" survives until then
+        guard let since = armedSince, state.status != .checking else { return }
         let back = state.status == .online || (!watchHome && state.mobileWorks)
         let afterPause = checkAfterPause
         checkAfterPause = false
 
-        guard back else {
-            if afterPause && Platform.closedMeansPaused { notice = .keepOpen }
-            return
-        }
+        guard back else { return }
 
         let result = BackResult(at: Date(), waited: Date().timeIntervalSince(since))
         lastBack = result
@@ -203,8 +249,9 @@ final class AlertController {
             return
         }
         if ringMode {
-            // Ring before the wait ends: the personal iPhone build must keep its audio running
-            startRinging(result)
+            // Ring before the wait ends: on iPhone the audio session must stay open in between
+            startRinging(title: String(localized: "✓ The internet is back!"),
+                         body: "\(Copy.backAfter(result.waited)). \(backLine)", seconds: Self.ringSeconds)
             finishWaiting()
         } else {
             finishWaiting()
@@ -214,13 +261,13 @@ final class AlertController {
 
     // MARK: - Ringing
 
-    private func startRinging(_ result: BackResult) {
+    private func startRinging(title: String, body: String, seconds: TimeInterval) {
         isRinging = true
         ringer.start()
-        Notifier.shared.postRinging(waited: Copy.backAfter(result.waited), line: backLine)
+        Notifier.shared.postRinging(title: title, body: body)
         Platform.ringStarted(self)
         ringTask = Task { [weak self] in
-            try? await Task.sleep(for: .seconds(Self.ringSeconds))
+            try? await Task.sleep(for: .seconds(seconds))
             guard !Task.isCancelled else { return }
             // Nobody stopped it: the user may have missed it, so the notification stays as a record
             self?.finishRinging(userSawIt: false)
@@ -233,6 +280,8 @@ final class AlertController {
         ringer.stop()
         isRinging = false
         Platform.ringEnded()
-        if userSawIt { Notifier.shared.removeRinging() }
+        // A missed test leaves nothing behind; a missed real alert stays as a record
+        if userSawIt || isTestRing { Notifier.shared.removeRinging() }
+        isTestRing = false
     }
 }

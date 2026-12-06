@@ -52,6 +52,12 @@ private struct Message: View {
         VStack(spacing: 8) {
             if alert.isRinging {
                 Line(alert.backLine)
+            } else if let testAt = alert.testAt {
+                TimelineView(.periodic(from: .now, by: 1)) { context in
+                    Heading("Test alarm in \(max(1, Int(testAt.timeIntervalSince(context.date).rounded(.up)))) seconds",
+                            color: Brand.green)
+                }
+                Line("Lock your phone now. It rings on the lock screen, even on silent.")
             } else if alert.notice == .missed && !alert.isArmed {
                 Line(Platform.missedText, color: Brand.amber)
             } else if alert.isArmed {
@@ -63,16 +69,8 @@ private struct Message: View {
                 }
                 Line(alert.ringMode ? "Your phone will ring when the internet is back." :
                         "You will get a notification when the internet is back.")
-                #if PERSONAL
                 Line("You can lock your phone. BackOnline keeps watching.")
-                #else
-                if alert.notice == .keepOpen {
-                    Line("BackOnline was closed for a while. Keep it open so it can watch.", color: Brand.amber)
-                } else {
-                    Line("Keep BackOnline open on the screen. Plug in your phone: the screen stays on while you wait.",
-                         color: Brand.amber)
-                }
-                #endif
+                Line("Do not swipe BackOnline away in the app switcher: that stops the wait.")
             } else if alert.isOnline {
                 Line("Open BackOnline when the internet goes down.")
             } else if alert.connection.status != .checking {
@@ -80,11 +78,7 @@ private struct Message: View {
                     Line("This Wi-Fi asks you to sign in. Open Settings, tap Wi-Fi, then tap the network to sign in.")
                 }
                 Heading("Stop checking. We will tell you.", color: Brand.text)
-                #if PERSONAL
                 Line("Put your phone down. We will watch your connection for you.")
-                #else
-                Line("Leave BackOnline open on the screen. We will watch your connection for you.")
-                #endif
                 Line("No false alerts. We wait until the internet really works.")
             }
 
@@ -129,6 +123,13 @@ private struct Actions: View {
                     .font(.footnote)
                     .foregroundStyle(Brand.muted)
                     .multilineTextAlignment(.center)
+            }
+            if alert.isTesting {
+                Button("Cancel the test") { alert.cancelTest() }
+            } else if !alert.isArmed && !alert.isRinging && alert.connection.status != .checking {
+                // Lets the user (and App Review) hear the alarm without waiting for an outage
+                Button("🔔 Test the alarm") { alert.testAlarm() }
+                    .font(.subheadline)
             }
         }
     }

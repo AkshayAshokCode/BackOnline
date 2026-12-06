@@ -110,6 +110,12 @@ final class ConnectionMonitor {
     }
 
     private func check() async -> ConnectionState {
+        // The system has not reported the networks yet: no answer is better than a wrong one
+        #if os(iOS)
+        if homePath == nil || cellPath == nil { return .checking }
+        #else
+        if homePath == nil { return .checking }
+        #endif
         if let path = homePath, path.status == .satisfied {
             let medium: Medium = path.usesInterfaceType(.wiredEthernet) ? .ethernet : .wifi
             return ConnectionState(status: await Probe.run(allowCellular: false), medium: medium)

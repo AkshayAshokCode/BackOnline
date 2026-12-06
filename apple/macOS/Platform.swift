@@ -9,7 +9,8 @@ import SwiftUI
  */
 @MainActor
 enum Platform {
-    static let closedMeansPaused = false
+    /// Called on wake: a sleeping Mac could not watch
+    static let watchedWhileAway = false
 
     static let missedText = String(localized: "Your Mac was asleep, so BackOnline could not alert you. The internet is back now.")
 

@@ -79,7 +79,7 @@ func card(_ ctx: CGContext, _ image: CGImage, crop: CGRect? = nil, in rect: CGRe
 
 let iphone: [(file: String, headline: String, sub: String)] = [
     ("iphone-offline", "Internet down?\nTap once.", "Then stop checking. BackOnline watches for you."),
-    ("iphone-armed", "Do something else", "Keep BackOnline open. It checks the connection for you."),
+    ("iphone-armed", "Lock your phone.\nDo something else.", "BackOnline keeps checking in the background."),
     ("iphone-ringing", "It rings when the\ninternet is back", "Even on silent. And it tells you how long it was down."),
 ]
 for (i, shot) in iphone.enumerated() {

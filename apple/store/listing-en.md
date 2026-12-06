@@ -45,7 +45,7 @@ Internet down? Tap once and stop checking. BackOnline rings the moment the inter
 ```
 Internet down? Stop checking your phone every few minutes.
 
-BackOnline watches your internet connection and tells you the moment it works again. Tap one button and do something else. When the internet is back, your iPhone rings, or shows a notification if you prefer.
+BackOnline watches your internet connection and tells you the moment it works again. Tap one button, lock your phone and do something else. When the internet is back, your iPhone rings, or shows a notification if you prefer.
 
 WHEN TO USE IT
 • An internet outage at home or at work
@@ -55,7 +55,7 @@ WHEN TO USE IT
 
 HOW IT WORKS
 1. When the internet goes down, open BackOnline and tap "Notify me when it is back".
-2. Leave BackOnline open on the screen and do something else. Plug in your phone: the screen stays on while you wait.
+2. Lock your phone and do something else. BackOnline keeps checking in the background.
 3. When the internet really works again, your iPhone rings, even on silent, and tells you how long it was down: "Back after 42 minutes".
 
 FEATURES
@@ -64,10 +64,12 @@ FEATURES
 • No false alerts: it waits until the internet really works, not just until Wi-Fi connects
 • Watches your Wi-Fi internet, even when your iPhone switches to mobile data during a power cut
 • Tells you when a Wi-Fi network asks you to sign in
+• Works with your phone locked, and your music keeps playing
+• Test the alarm: hear it on the lock screen before you rely on it
 • Stops by itself after 12 hours
 
 GOOD TO KNOW
-iPhone pauses apps that are not on the screen. BackOnline can only watch while it is open, so keep it on the screen while you wait. If you leave the app, BackOnline sends a notification to remind you.
+Do not swipe BackOnline away in the app switcher while it waits: that closes it, and it can no longer alert you.
 
 ALSO ON MAC
 BackOnline for Mac lives in your menu bar and watches the internet in the background. Get it free from the Mac App Store.
@@ -195,15 +197,23 @@ Upload `mac-1.png`, `mac-2.png`, `mac-3.png` from `store/screenshots/` (2880 × 
 ```
 BackOnline alerts the user when their internet connection works again after an outage. No account is needed.
 
-How to test:
+WHERE THE BACKGROUND AUDIO FEATURE IS: the alarm. BackOnline plays a loud, looping alarm sound when the internet is back, also with the phone locked and on silent.
+
+Quickest way to hear it (no need to change any network setting):
+1. Open BackOnline and tap "🔔 Test the alarm" at the bottom of the screen.
+2. Lock the phone within 10 seconds.
+3. The alarm plays on the lock screen. Unlock and tap "Stop the sound".
+
+Full flow:
 1. Open BackOnline. Turn on Airplane Mode (or turn off Wi-Fi and mobile data). The app shows that it is not connected.
-2. Tap "Notify me when it is back". Keep the app open on the screen.
+2. Tap "Notify me when it is back".
 3. Turn off Airplane Mode. Within about 15 seconds of the connection working, the phone rings with "The internet is back!". Tap "Stop the sound".
+4. The same works with the phone locked: arm the alert, lock the phone, then turn off Airplane Mode from Control Center. The phone rings on the lock screen.
 
 Notes:
 - To check whether the internet really works (not only whether Wi-Fi is connected), the app loads Apple's connectivity page http://captive.apple.com/hotspot-detect.html, the same page iOS uses to detect Wi-Fi sign-in pages. It is plain HTTP on purpose: a Wi-Fi sign-in page can only replace HTTP responses. The App Transport Security exception covers only captive.apple.com and www.apple.com (fallback page).
-- The app watches only while it is open. While waiting it keeps the screen on (idle timer disabled) and tells the user to plug in the phone. It uses no background modes.
-- The alarm sound plays through the audio session only while the alert rings, for up to 60 seconds.
+- Background audio (UIBackgroundModes "audio"): BackOnline is an alarm. Like an alarm clock app, it must be able to play its alarm sound at an unknown time with the phone locked, and a local notification cannot play a loud, looping alarm on silent. While the user waits (only after tapping "Notify me when it is back"), the app keeps its audio session active so it can keep checking the connection and start the alarm the moment the internet works. The session mixes with other audio, so the user's music is not interrupted. It ends as soon as the alarm has played or the user taps "Stop waiting", and after 12 hours at most. The app does not use background audio at any other time.
+- The alarm sound plays for up to 60 seconds, getting louder, until the user taps "Stop the sound".
 ```
 
 - Notes (macOS):

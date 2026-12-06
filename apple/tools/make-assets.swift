@@ -106,7 +106,7 @@ write(wav(seconds: 1.2) { t in
     return 0
 }, "Resources/alarm.wav")
 
-// Silence for the personal iPhone build, which keeps an audio session open while waiting
+// Silence for the iPhone app, which keeps an audio session open while waiting
 write(wav(seconds: 1) { _ in 0 }, "Resources/silence.wav")
 
 print("Assets written")

@@ -35,10 +35,12 @@ _iosInfo: &iosInfo
     UIApplicationSupportsMultipleScenes: false
   UISupportedInterfaceOrientations:
     - UIInterfaceOrientationPortrait
+  # Keeps waiting with the phone locked: a silent loop holds the audio session open for the alarm
+  UIBackgroundModes: [audio]
   <<: *ats
 
 targets:
-  # App Store build: watches while open on the screen
+  # iPhone: keeps watching with the phone locked (background audio)
   BackOnline-iOS:
     type: application
     platform: iOS
@@ -55,30 +57,6 @@ targets:
         PRODUCT_NAME: BackOnline
         PRODUCT_BUNDLE_IDENTIFIER: com.akshayAshokCode.backonline
         TARGETED_DEVICE_FAMILY: "1"
-    scheme: {}
-
-  # Personal build: keeps running while the phone is locked (silent audio). Install from Xcode only;
-  # App Review rejects this use of background audio, so never submit it.
-  BackOnline-iOS-Personal:
-    type: application
-    platform: iOS
-    sources:
-      - Shared
-      - Resources
-      - path: iOS
-        excludes: ["*.plist"]
-    info:
-      path: iOS/Info-Personal.plist
-      properties:
-        <<: *iosInfo
-        CFBundleDisplayName: BackOnline+
-        UIBackgroundModes: [audio]
-    settings:
-      base:
-        PRODUCT_NAME: BackOnlinePersonal
-        PRODUCT_BUNDLE_IDENTIFIER: com.akshayAshokCode.backonline.personal
-        TARGETED_DEVICE_FAMILY: "1"
-        SWIFT_ACTIVE_COMPILATION_CONDITIONS: $(inherited) PERSONAL
     scheme: {}
 
   # Menu-bar app

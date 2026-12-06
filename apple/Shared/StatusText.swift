@@ -3,7 +3,9 @@ import SwiftUI
 /// Status headline, caption and colour, shared by the iPhone screen and the Mac menu.
 extension AlertController {
     var title: String {
-        if isRinging { return String(localized: "✓ The internet is back!") }
+        if isRinging {
+            return isTestRing ? String(localized: "🔔 Test alarm") : String(localized: "✓ The internet is back!")
+        }
         switch connection.status {
         case .checking: return String(localized: "Checking your connection…")
         case .online: return recentlyBack ? String(localized: "You are back online") : String(localized: "You are online")
@@ -16,6 +18,7 @@ extension AlertController {
 
     /// "Waiting since 10:42", "Back after 42 minutes", or the connection in use
     var caption: String? {
+        if isTestRing { return nil }
         if let since = armedSince { return String(localized: "Waiting since \(Copy.time(since))") }
         if let lastBack, isRinging || recentlyBack { return Copy.backAfter(lastBack.waited) }
         if connection.mobileWorks { return String(localized: "Mobile data works") }

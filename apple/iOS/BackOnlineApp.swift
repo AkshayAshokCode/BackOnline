@@ -14,7 +14,6 @@ struct BackOnlineApp: App {
             switch phase {
             // Opening the app stops the ring, as on Android: the user has seen it
             case .active: alert.resumed(stopRing: true)
-            case .background: alert.appClosed()
             default: break
             }
         }
