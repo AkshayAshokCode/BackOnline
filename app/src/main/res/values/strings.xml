@@ -15,6 +15,7 @@
     <string name="status_disconnected_mobile">No mobile connection</string>
     <string name="status_wifi_off">Wi-Fi is off</string>
     <string name="status_airplane">Airplane mode is on</string>
+    <string name="status_mobile_data_off">Wi-Fi and mobile data are off</string>
     <string name="status_internet_back">✓ The internet is back!</string>
 
     <!-- Connection types -->
@@ -39,6 +40,7 @@
     <string name="armed_style_ring">Your phone will ring when the internet is back.</string>
     <string name="armed_style_notification">You will get a notification when the internet is back.</string>
     <string name="wifi_off_hint">Wi-Fi is off. Turn it on so your phone can reconnect.</string>
+    <string name="mobile_data_off_hint">Wi-Fi and mobile data are both off. Turn one of them on so your phone can connect.</string>
     <string name="airplane_hint">Airplane mode is on. Turn it off so your phone can connect to mobile data.</string>
     <string name="sign_in_hint">This Wi-Fi asks you to sign in. Open Wi-Fi settings and tap the network to sign in.</string>
     <string name="notifications_off_hint">Notifications are off. Allow them so we can tell you when the internet is back.</string>
@@ -53,6 +55,7 @@
     <string name="button_online">You are online</string>
     <string name="button_wifi_settings">Turn on Wi-Fi</string>
     <string name="button_airplane_settings">Turn off airplane mode</string>
+    <string name="button_connection_settings">Turn on Wi-Fi or mobile data</string>
     <string name="button_notification_settings">Allow notifications</string>
     <string name="button_sign_in">Open Wi-Fi settings</string>
     <string name="button_app_info">Open App info</string>

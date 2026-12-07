@@ -5,14 +5,17 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.content.pm.PackageManager
+import android.database.ContentObserver
 import android.net.ConnectivityManager
 import android.net.Network
 import android.net.NetworkCapabilities
 import android.net.NetworkRequest
 import android.net.wifi.WifiManager
+import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
+import android.telephony.TelephonyManager
 import androidx.core.content.ContextCompat
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.Executors
@@ -40,7 +43,8 @@ enum class InternetStatus {
 /** Something the user must change before the watched connection can ever come back. */
 enum class Blocker {
     WIFI_OFF,      // Wi-Fi off on a device with no other way to connect
-    AIRPLANE_MODE  // watching mobile data, but airplane mode is on
+    AIRPLANE_MODE, // watching mobile data, but airplane mode is on
+    MOBILE_DATA_OFF // watching mobile data (Wi-Fi is off), but mobile data is switched off too
 }
 
 data class ConnectionState(
@@ -100,6 +104,15 @@ class ConnectionMonitor(
     // Wi-Fi or airplane mode switched — changes which connection is watched
     private val settingsReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) = publish()
+    }
+
+    /**
+     * Mobile data switched on or off. With no mobile signal there is no network to appear or vanish,
+     * so the network callback would not notice. The per-SIM switch is "mobile_data<subId>", so this
+     * watches every global setting; publish() only reports real state changes.
+     */
+    private val settingsObserver = object : ContentObserver(mainHandler) {
+        override fun onChange(selfChange: Boolean) = publish()
     }
 
     /**
@@ -178,6 +191,9 @@ class ConnectionMonitor(
             },
             ContextCompat.RECEIVER_NOT_EXPORTED
         )
+        appContext.contentResolver.registerContentObserver(
+            Settings.Global.CONTENT_URI, true, settingsObserver
+        )
         publish()
         mainHandler.postDelayed(recheck, RECHECK_INTERVAL_MS)
     }
@@ -191,6 +207,7 @@ class ConnectionMonitor(
         } catch (_: IllegalArgumentException) {
             // already unregistered
         }
+        appContext.contentResolver.unregisterContentObserver(settingsObserver)
         try {
             appContext.unregisterReceiver(settingsReceiver)
         } catch (_: IllegalArgumentException) {
@@ -282,6 +299,20 @@ class ConnectionMonitor(
         private fun isAirplaneModeOn(context: Context): Boolean =
             Settings.Global.getInt(context.contentResolver, Settings.Global.AIRPLANE_MODE_ON, 0) != 0
 
+        /**
+         * The user switched mobile data off. Needs no extra permission on API 26+ (ACCESS_NETWORK_STATE).
+         * Turning it on or off adds or removes the mobile network, so the network callback re-publishes.
+         */
+        private fun isMobileDataOff(context: Context): Boolean {
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return false
+            val telephony = context.getSystemService(TelephonyManager::class.java) ?: return false
+            return try {
+                !telephony.isDataEnabled
+            } catch (_: SecurityException) {
+                false
+            }
+        }
+
         private fun watchedOf(context: Context, tracked: Collection<TrackedNetwork>): Watched {
             val ethernetPresent = tracked.any { it.medium == Medium.ETHERNET }
             return if (isWifiEnabled(context) || ethernetPresent || !hasMobileData(context)) Watched.HOME
@@ -311,6 +342,7 @@ class ConnectionMonitor(
                 watched == Watched.HOME && !isWifiEnabled(context) && !hasEthernet(context) &&
                     candidates.isEmpty() -> Blocker.WIFI_OFF
                 watched == Watched.MOBILE && isAirplaneModeOn(context) -> Blocker.AIRPLANE_MODE
+                watched == Watched.MOBILE && candidates.isEmpty() && isMobileDataOff(context) -> Blocker.MOBILE_DATA_OFF
                 else -> null
             }
             return ConnectionState(watched, status, medium, blocker)

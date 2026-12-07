@@ -30,6 +30,7 @@ fun statusTitle(state: ConnectionState, recentlyBack: Boolean): String {
         when {
             state.blocker == Blocker.WIFI_OFF -> R.string.status_wifi_off
             state.blocker == Blocker.AIRPLANE_MODE -> R.string.status_airplane
+            state.blocker == Blocker.MOBILE_DATA_OFF -> R.string.status_mobile_data_off
             state.status == InternetStatus.ONLINE ->
                 if (recentlyBack) R.string.status_back_online else R.string.status_online
             state.status == InternetStatus.CHECKING -> R.string.status_checking

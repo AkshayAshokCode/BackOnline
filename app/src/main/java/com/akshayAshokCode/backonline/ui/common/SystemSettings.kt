@@ -20,6 +20,15 @@ object SystemSettings {
     /** The full Wi-Fi list, where a captive network can be tapped to open its sign-in page. */
     fun openWifiList(context: Context) { start(context, Intent(Settings.ACTION_WIFI_SETTINGS)) }
 
+    /** The Internet panel (Wi-Fi and mobile data switches) where available, else mobile network settings. */
+    fun openConnections(context: Context) {
+        val openedPanel = Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q &&
+            start(context, Intent(Settings.Panel.ACTION_INTERNET_CONNECTIVITY))
+        if (!openedPanel && !start(context, Intent(Settings.ACTION_DATA_ROAMING_SETTINGS))) {
+            start(context, Intent(Settings.ACTION_WIRELESS_SETTINGS))
+        }
+    }
+
     fun openAirplaneMode(context: Context) { start(context, Intent(Settings.ACTION_AIRPLANE_MODE_SETTINGS)) }
 
     fun openNotifications(context: Context) {

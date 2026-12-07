@@ -6,6 +6,7 @@ import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.Crossfade
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -18,6 +19,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -42,9 +44,15 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.core.app.NotificationManagerCompat
@@ -191,6 +199,8 @@ fun PhoneHome(viewModel: HomeViewModel) {
                         PrimaryButton(stringResource(R.string.button_wifi_settings)) { SystemSettings.openWifi(context) }
                     state.blocker == Blocker.AIRPLANE_MODE ->
                         PrimaryButton(stringResource(R.string.button_airplane_settings)) { SystemSettings.openAirplaneMode(context) }
+                    state.blocker == Blocker.MOBILE_DATA_OFF ->
+                        PrimaryButton(stringResource(R.string.button_connection_settings)) { SystemSettings.openConnections(context) }
                     isOnline -> PrimaryButton(
                         text = "✓  " + stringResource(R.string.button_online),
                         enabled = false
@@ -257,6 +267,7 @@ private fun Message(
             }
             blocker == Blocker.WIFI_OFF -> Body(stringResource(R.string.wifi_off_hint))
             blocker == Blocker.AIRPLANE_MODE -> Body(stringResource(R.string.airplane_hint))
+            blocker == Blocker.MOBILE_DATA_OFF -> Body(stringResource(R.string.mobile_data_off_hint))
             isOnline -> Body(stringResource(R.string.online_hint))
             isChecking -> Unit
             notificationsBlocked -> Body(stringResource(R.string.notifications_off_hint), BrandColors.Amber)
@@ -316,9 +327,10 @@ private fun PrimaryButton(text: String, enabled: Boolean = true, onClick: () -> 
             disabledContainerColor = BrandColors.Green.copy(alpha = 0.15f),
             disabledContentColor = BrandColors.Green
         ),
-        modifier = Modifier.fillMaxWidth().height(56.dp)
+        // At least 56 dp, taller when large text needs a second line (never clipped)
+        modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)
     ) {
-        Text(text, style = MaterialTheme.typography.titleMedium)
+        Text(text, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
     }
 }
 
@@ -327,36 +339,63 @@ private fun SecondaryButton(text: String, onClick: () -> Unit) {
     OutlinedButton(
         onClick = onClick,
         shape = RoundedCornerShape(16.dp),
-        modifier = Modifier.fillMaxWidth().height(56.dp)
+        // At least 56 dp, taller when large text needs a second line (never clipped)
+        modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)
     ) {
-        Text(text, style = MaterialTheme.typography.titleMedium)
+        Text(text, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
     }
 }
 
-/** Ring / Notification, chosen at the moment of arming. Ring is the default. */
+/**
+ * Ring / Notification, chosen at the moment of arming. Ring is the default.
+ * Side by side when both labels fit on one line; with large text on a narrow phone a half-width
+ * segment cannot hold "Notification", so the two choices are stacked at full width instead.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun StyleToggle(ringMode: Boolean, onChange: (Boolean) -> Unit) {
-    val colors = SegmentedButtonDefaults.colors(
-        activeContainerColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.14f),
-        activeContentColor = MaterialTheme.colorScheme.primary,
-        activeBorderColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.5f),
-        inactiveBorderColor = MaterialTheme.colorScheme.outline
-    )
+    val ring = "🔔  " + stringResource(R.string.style_ring)
+    val notification = "🔕  " + stringResource(R.string.style_notification)
+    val style = MaterialTheme.typography.labelLarge
+    val measurer = rememberTextMeasurer()
+    val density = LocalDensity.current
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
-            SegmentedButton(
-                selected = ringMode,
-                onClick = { onChange(true) },
-                shape = SegmentedButtonDefaults.itemShape(index = 0, count = 2),
-                colors = colors
-            ) { Text("🔔  " + stringResource(R.string.style_ring)) }
-            SegmentedButton(
-                selected = !ringMode,
-                onClick = { onChange(false) },
-                shape = SegmentedButtonDefaults.itemShape(index = 1, count = 2),
-                colors = colors
-            ) { Text("🔕  " + stringResource(R.string.style_notification)) }
+        BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
+            // Room for a label in a segment: 12 dp padding each side, plus the 18 dp check and 8 dp gap
+            val room = with(density) { (maxWidth / 2 - 50.dp).toPx() }
+            val fits = listOf(ring, notification).all {
+                measurer.measure(it, style, maxLines = 1, softWrap = false).size.width <= room
+            }
+            if (fits) {
+                val colors = SegmentedButtonDefaults.colors(
+                    activeContainerColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.14f),
+                    activeContentColor = MaterialTheme.colorScheme.primary,
+                    activeBorderColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.5f),
+                    inactiveBorderColor = MaterialTheme.colorScheme.outline
+                )
+                SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
+                    SegmentedButton(
+                        selected = ringMode,
+                        onClick = { onChange(true) },
+                        shape = SegmentedButtonDefaults.itemShape(index = 0, count = 2),
+                        colors = colors
+                    ) { Text(ring, maxLines = 1) }
+                    SegmentedButton(
+                        selected = !ringMode,
+                        onClick = { onChange(false) },
+                        shape = SegmentedButtonDefaults.itemShape(index = 1, count = 2),
+                        colors = colors
+                    ) { Text(notification, maxLines = 1) }
+                }
+            } else {
+                Column(
+                    modifier = Modifier.selectableGroup(),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    StackedChoice(ring, selected = ringMode) { onChange(true) }
+                    StackedChoice(notification, selected = !ringMode) { onChange(false) }
+                }
+            }
         }
         Spacer(Modifier.height(6.dp))
         Text(
@@ -365,5 +404,30 @@ private fun StyleToggle(ringMode: Boolean, onChange: (Boolean) -> Unit) {
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center
         )
+    }
+}
+
+/** One full-width choice of the stacked toggle, styled like a segment. */
+@Composable
+private fun StackedChoice(text: String, selected: Boolean, onClick: () -> Unit) {
+    val primary = MaterialTheme.colorScheme.primary
+    OutlinedButton(
+        onClick = onClick,
+        shape = RoundedCornerShape(16.dp),
+        border = BorderStroke(1.dp, if (selected) primary.copy(alpha = 0.5f) else MaterialTheme.colorScheme.outline),
+        colors = if (selected) {
+            ButtonDefaults.outlinedButtonColors(containerColor = primary.copy(alpha = 0.14f), contentColor = primary)
+        } else {
+            ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.onSurface)
+        },
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 48.dp)
+            .semantics {
+                this.selected = selected
+                role = Role.RadioButton
+            }
+    ) {
+        Text((if (selected) "✓  " else "") + text, textAlign = TextAlign.Center)
     }
 }
