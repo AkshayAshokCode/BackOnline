@@ -40,6 +40,8 @@ final class AlertController {
     private(set) var testAt: Date?
     /// The current ring is a test, not the internet coming back
     private(set) var isTestRing = false
+    /// Notifications are off for BackOnline, so it cannot alert: shown instead of arming, as on Android
+    private(set) var notificationsBlocked = false
 
     /// Ring (default) or a normal notification
     var ringMode: Bool {
@@ -54,6 +56,8 @@ final class AlertController {
     @ObservationIgnored private var timeoutTask: Task<Void, Never>?
     @ObservationIgnored private var ringTask: Task<Void, Never>?
     @ObservationIgnored private var testTask: Task<Void, Never>?
+    /// Waiting for the permission answer, so a double tap does not arm twice
+    @ObservationIgnored private var isArming = false
     /**
      * BackOnline may have missed the moment (the app was closed, the Mac was asleep). The next check
      * decides: still down, keep waiting; already back, tell the user quietly instead of ringing late.
@@ -90,10 +94,33 @@ final class AlertController {
 
     // MARK: - Actions
 
+    /// Arms only when notifications are allowed: without them the alert could not reach the user.
     func arm() {
+        guard !isArmed, !isRinging, !isArming else { return }
+        #if DEBUG
+        // Tests: `-noPermissionPrompt YES` arms without asking
+        if defaults.bool(forKey: "noPermissionPrompt") { return startArmed() }
+        #endif
+        isArming = true
+        Task {
+            let allowed = await Notifier.shared.ensurePermission()
+            isArming = false
+            notificationsBlocked = !allowed
+            if allowed { startArmed() }
+        }
+    }
+
+    /// The user may have allowed notifications in Settings meanwhile.
+    func refreshNotificationPermission() {
+        guard notificationsBlocked else { return }
+        Task {
+            if await Notifier.shared.isAllowed() { notificationsBlocked = false }
+        }
+    }
+
+    private func startArmed() {
         guard !isArmed, !isRinging else { return }
         cancelTest()
-        requestPermission()
         var now = Date()
         #if DEBUG
         // Store screenshots: `-fakeWaitedMinutes 42` shows "Back after 42 minutes"
@@ -167,6 +194,7 @@ final class AlertController {
             Platform.waitingStarted()
         }
         Notifier.shared.removeClosedWarning()
+        refreshNotificationPermission()
         monitor.refresh()
     }
 

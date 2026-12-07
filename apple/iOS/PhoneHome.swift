@@ -20,12 +20,14 @@ struct PhoneHome: View {
                         .font(.title.weight(.semibold))
                         .foregroundStyle(Brand.text)
                         .multilineTextAlignment(.center)
+                        .fixedSize(horizontal: false, vertical: true)
                         .padding(.top, 20)
                     if let caption = alert.caption {
                         Text(caption)
                             .font(.subheadline)
                             .foregroundStyle(Brand.muted)
                             .multilineTextAlignment(.center)
+                            .fixedSize(horizontal: false, vertical: true)
                             .padding(.top, 6)
                     }
 
@@ -73,6 +75,9 @@ private struct Message: View {
                 Line("Do not swipe BackOnline away in the app switcher: that stops the wait.")
             } else if alert.isOnline {
                 Line("Open BackOnline when the internet goes down.")
+            } else if alert.notificationsBlocked && alert.connection.status != .checking {
+                Line("Notifications are off. Allow them so we can tell you when the internet is back.",
+                     color: Brand.amber)
             } else if alert.connection.status != .checking {
                 if alert.connection.status == .signInNeeded {
                     Line("This Wi-Fi asks you to sign in. Open Settings, tap Wi-Fi, then tap the network to sign in.")
@@ -100,7 +105,10 @@ private struct Actions: View {
                 PrimaryButton("Stop the sound") { alert.stopRinging() }
             } else if alert.isArmed {
                 Button { alert.cancel() } label: {
-                    Text("Stop waiting").font(.headline).frame(maxWidth: .infinity, minHeight: 56)
+                    Text("Stop waiting").font(.headline).multilineTextAlignment(.center)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .padding(.vertical, 8)
+                        .frame(maxWidth: .infinity, minHeight: 56)
                 }
                 .buttonStyle(.bordered)
                 .buttonBorderShape(.roundedRectangle(radius: 16))
@@ -111,6 +119,8 @@ private struct Actions: View {
                     .foregroundStyle(Brand.green)
                     .frame(maxWidth: .infinity, minHeight: 56)
                     .background(Brand.green.opacity(0.15), in: RoundedRectangle(cornerRadius: 16))
+            } else if alert.notificationsBlocked && alert.connection.status != .checking {
+                PrimaryButton("Allow notifications") { Platform.openNotificationSettings() }
             } else if alert.connection.status != .checking {
                 PrimaryButton("Notify me when it is back") { alert.arm() }
                 Picker("Alert style", selection: $alert.ringMode) {
@@ -123,13 +133,13 @@ private struct Actions: View {
                     .font(.footnote)
                     .foregroundStyle(Brand.muted)
                     .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
             }
             if alert.isTesting {
-                Button("Cancel the test") { alert.cancelTest() }
+                TextButton("Cancel the test") { alert.cancelTest() }
             } else if !alert.isArmed && !alert.isRinging && alert.connection.status != .checking {
                 // Lets the user (and App Review) hear the alarm without waiting for an outage
-                Button("🔔 Test the alarm") { alert.testAlarm() }
-                    .font(.subheadline)
+                TextButton("🔔 Test the alarm") { alert.testAlarm() }
             }
         }
     }
@@ -146,10 +156,36 @@ private struct PrimaryButton: View {
 
     var body: some View {
         Button(action: action) {
-            Text(title).font(.headline).frame(maxWidth: .infinity, minHeight: 56)
+            Text(title).font(.headline).multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.vertical, 8)
+                .frame(maxWidth: .infinity, minHeight: 56)
         }
         .buttonStyle(.borderedProminent)
         .buttonBorderShape(.roundedRectangle(radius: 16))
+    }
+}
+
+/// A plain text button with a full 44 pt tap area (Apple's minimum)
+private struct TextButton: View {
+    let title: LocalizedStringKey
+    let action: () -> Void
+
+    init(_ title: LocalizedStringKey, action: @escaping () -> Void) {
+        self.title = title
+        self.action = action
+    }
+
+    var body: some View {
+        Button(action: action) {
+            Text(title)
+                .font(.subheadline)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.horizontal, 12)
+                .frame(minWidth: 44, minHeight: 44)
+                .contentShape(Rectangle())
+        }
     }
 }
 
@@ -164,6 +200,7 @@ private struct Heading: View {
 
     var body: some View {
         Text(text).font(.headline).foregroundStyle(color).multilineTextAlignment(.center)
+            .fixedSize(horizontal: false, vertical: true)
     }
 }
 
@@ -184,6 +221,10 @@ private struct Line: View {
     }
 
     var body: some View {
-        text.font(.body).foregroundStyle(color).multilineTextAlignment(.center).frame(maxWidth: .infinity)
+        // Wrap, never cut: the screen is pinned to the window height, so SwiftUI would otherwise
+        // shorten a line to "…" when space runs out (seen on 390-393 pt wide iPhones)
+        text.font(.body).foregroundStyle(color).multilineTextAlignment(.center)
+            .fixedSize(horizontal: false, vertical: true)
+            .frame(maxWidth: .infinity)
     }
 }

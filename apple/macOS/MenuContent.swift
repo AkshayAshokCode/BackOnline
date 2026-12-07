@@ -37,6 +37,8 @@ struct MenuContent: View {
         .padding(16)
         .frame(width: 320)
         .tint(Brand.primary)
+        // The user may have allowed notifications in System Settings since the menu last opened
+        .onAppear { alert.refreshNotificationPermission() }
     }
 
     @ViewBuilder private var message: some View {
@@ -58,6 +60,9 @@ struct MenuContent: View {
                     .foregroundStyle(Brand.amber)
             } else if alert.isOnline {
                 Text("When the internet goes down, open this menu and click “Notify me when it is back”.")
+            } else if alert.notificationsBlocked && alert.connection.status != .checking {
+                Text("Notifications are off. Allow them so we can tell you when the internet is back.")
+                    .foregroundStyle(Brand.amber)
             } else if alert.connection.status != .checking {
                 if alert.connection.status == .signInNeeded {
                     Text("This Wi-Fi asks you to sign in. Open your web browser to sign in.")
@@ -76,6 +81,8 @@ struct MenuContent: View {
             wideButton("Stop the sound", prominent: true) { alert.stopRinging() }
         } else if alert.isArmed {
             wideButton("Stop waiting", prominent: false) { alert.cancel() }
+        } else if !alert.isOnline && alert.notificationsBlocked && alert.connection.status != .checking {
+            wideButton("Allow notifications", prominent: true) { Platform.openNotificationSettings() }
         } else if !alert.isOnline && alert.connection.status != .checking {
             wideButton("Notify me when it is back", prominent: true) { alert.arm() }
             Picker("Alert style", selection: $alert.ringMode) {

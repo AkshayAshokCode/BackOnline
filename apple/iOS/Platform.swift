@@ -37,6 +37,12 @@ enum Platform {
         KeepAlive.shared.stop()
     }
 
+    static func openNotificationSettings() {
+        if let url = URL(string: UIApplication.openNotificationSettingsURLString) {
+            UIApplication.shared.open(url)
+        }
+    }
+
     static func ringStarted(_ controller: AlertController) {
         UIApplication.shared.isIdleTimerDisabled = true
     }

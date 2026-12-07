@@ -17,6 +17,13 @@ enum Platform {
     private static var sleepAssertion: IOPMAssertionID = 0
     private static var wakeObserver: NSObjectProtocol?
 
+    static func openNotificationSettings() {
+        let id = Bundle.main.bundleIdentifier ?? ""
+        if let url = URL(string: "x-apple.systempreferences:com.apple.Notifications-Settings.extension?id=\(id)") {
+            NSWorkspace.shared.open(url)
+        }
+    }
+
     static func attach(_ controller: AlertController) {
         // Asleep, the Mac could not watch: check again on wake
         wakeObserver = NSWorkspace.shared.notificationCenter.addObserver(

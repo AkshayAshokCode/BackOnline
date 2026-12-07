@@ -34,6 +34,23 @@ final class Notifier: NSObject, UNUserNotificationCenterDelegate {
         center.requestAuthorization(options: [.alert, .sound]) { _, _ in }
     }
 
+    /// Asks the first time. True when BackOnline may post its alerts.
+    func ensurePermission() async -> Bool {
+        switch await center.notificationSettings().authorizationStatus {
+        case .notDetermined:
+            return (try? await center.requestAuthorization(options: [.alert, .sound])) ?? false
+        case .denied:
+            return false
+        default:
+            return true
+        }
+    }
+
+    /// False only when the user turned notifications off for BackOnline.
+    func isAllowed() async -> Bool {
+        await center.notificationSettings().authorizationStatus != .denied
+    }
+
     /// Ring style: the app plays the alarm, so the notification itself is silent
     func postRinging(title: String, body: String) {
         post(id: ID.ringing, title: title, body: body, sound: nil, category: ID.ringCategory)
